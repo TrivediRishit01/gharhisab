@@ -86,25 +86,50 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
   <p class="sub">Apne room ki photo lo ya upload karo, tile ka design chuno — floor par wahi tile bichhi hui dikhegi. Saath mein hisaab bhi milega: kitni tiles, kitne box, kitna kharcha. Photo aapke phone par hi rehti hai, kahin upload nahi hoti.</p>
 </header>
 <div class="studio"><div class="grid">
-<div class="panel"><h2>1. Photo aur tile chuno</h2><p class="hint">Camera se photo lo ya gallery se chuno. Phir design badal-badal kar dekho.</p>
-<div class="num"><label for="photo">Room ki photo (camera / gallery)</label><input type="file" id="photo" accept="image/*" capture="environment"></div>
-<div class="num"><label for="style">Tile design</label><select id="style" style="width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:#fff;font-size:16px;font-weight:700">
-<option value="marble">White marble look</option><option value="wood">Wooden plank</option><option value="grey">Grey stone</option><option value="beige">Beige plain</option><option value="pattern">Blue pattern</option><option value="black">Black granite</option></select></div>
-<div class="num"><label for="l">Room length (ft)</label><input type="number" id="l" value="12" min="1" step="any"></div>
-<div class="num"><label for="w">Room width (ft)</label><input type="number" id="w" value="10" min="1" step="any"></div>
-<div class="num"><label for="tsize">Tile size — ek side (inch)</label><input type="number" id="tsize" value="24" min="6" step="any"></div>
-<div class="num"><label for="perBox">Tiles per box</label><input type="number" id="perBox" value="4" min="1" step="any"></div>
-<div class="num"><label for="price">Price per box (₹)</label><input type="number" id="price" value="1450" min="0" step="any"></div>
-<div class="num"><label>📏 Photo se approx naap (3 step)</label>
-<p class="hint" style="margin:0 0 10px">Pehle photo mein koi jaani hui cheez naapo — jaise darwaze ki chaudaai (aam taur par 3 ft) ya unchaai (7 ft). Phir room ki length aur width par tap karo. Photo par tap karke do point lagao.</p>
+<div class="panel"><h2>Sirf 3 step hain 👇</h2><p class="hint">Ek-ek karke karo, baaki hisaab khud ho jayega.</p>
+
+<div class="num"><label style="font-size:17px">Step 1 — Apne room ki photo lagao 📸</label>
+<input type="file" id="photo" accept="image/*" capture="environment">
+<p class="note">Photo nahi hai? Koi baat nahi, sample room par hi try karo.</p></div>
+
+<div class="num"><label style="font-size:17px">Step 2 — Tile ka rang chuno 🎨</label>
+<div id="swatches" style="display:flex;gap:10px;flex-wrap:wrap">
+<button type="button" class="sw" data-style="marble" style="width:52px;height:52px;border-radius:14px;border:3px solid #111827;background:linear-gradient(135deg,#fff,#dfe6ee)" aria-label="White marble"></button>
+<button type="button" class="sw" data-style="wood" style="width:52px;height:52px;border-radius:14px;border:3px solid transparent;background:linear-gradient(135deg,#c08a52,#8a5a30)" aria-label="Wooden"></button>
+<button type="button" class="sw" data-style="grey" style="width:52px;height:52px;border-radius:14px;border:3px solid transparent;background:linear-gradient(135deg,#b6bec7,#7c858f)" aria-label="Grey"></button>
+<button type="button" class="sw" data-style="beige" style="width:52px;height:52px;border-radius:14px;border:3px solid transparent;background:linear-gradient(135deg,#f0e6d2,#cfc0a4)" aria-label="Beige"></button>
+<button type="button" class="sw" data-style="pattern" style="width:52px;height:52px;border-radius:14px;border:3px solid transparent;background:linear-gradient(135deg,#dbeafe,#2563eb)" aria-label="Blue pattern"></button>
+<button type="button" class="sw" data-style="black" style="width:52px;height:52px;border-radius:14px;border:3px solid transparent;background:linear-gradient(135deg,#3a3f46,#14161a)" aria-label="Black"></button>
+</div><p class="note" id="styleName">White marble look</p></div>
+<select id="style" style="display:none"><option value="marble">White marble look</option><option value="wood">Wooden plank</option><option value="grey">Grey stone</option><option value="beige">Beige plain</option><option value="pattern">Blue pattern</option><option value="black">Black granite</option></select>
+
+<div class="num"><label style="font-size:17px">Step 3 — Room kitna bada hai? 🏠</label>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" class="btn btn-glass mbtn" data-m="ref">1. Reference naapo</button>
-<button type="button" class="btn btn-glass mbtn" data-m="len">2. Length naapo</button>
-<button type="button" class="btn btn-glass mbtn" data-m="wid">3. Width naapo</button>
-</div></div>
-<div class="num"><label for="refFt">Reference ki asal lambai (ft) — darwaza chaudaai 3, unchaai 7</label><input type="number" id="refFt" value="3" min="0.5" step="any"></div>
-<p class="note" id="measureStatus">Step 1 chuno, phir preview photo par do jagah tap karo.</p>
-<p class="note">Tip: photo seedha floor ki taraf se lo, jaise darwaze par khade hokar room dekh rahe ho — preview sabse sahi lagega.</p></div>
+<button type="button" class="btn btn-glass preset" data-l="10" data-w="8">Chhota room</button>
+<button type="button" class="btn btn-glass preset" data-l="12" data-w="10">Medium room</button>
+<button type="button" class="btn btn-glass preset" data-l="16" data-w="12">Bada room</button>
+</div>
+<p class="note">Naap pata hai to neeche exact bhi daal sakte ho.</p></div>
+<div class="num"><label for="l">Room ki lambai (ft)</label><input type="number" id="l" value="12" min="1" step="any"></div>
+<div class="num"><label for="w">Room ki chaudaai (ft)</label><input type="number" id="w" value="10" min="1" step="any"></div>
+
+<details style="margin-top:16px"><summary>Photo se naapna hai? (optional)</summary>
+<p class="hint" style="margin-top:10px">Photo mein darwaza dikh raha hai? Darwaze ki chaudaai aam taur par 3 ft hoti hai. Pehle darwaze ke dono kinaro par tap karo, phir room ke kinaro par — naap khud nikal aayega.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="btn btn-glass mbtn" data-m="ref">1. Darwaza naapo</button>
+<button type="button" class="btn btn-glass mbtn" data-m="len">2. Lambai naapo</button>
+<button type="button" class="btn btn-glass mbtn" data-m="wid">3. Chaudaai naapo</button>
+</div>
+<div class="num"><label for="refFt">Darwaze ki chaudaai (ft)</label><input type="number" id="refFt" value="3" min="0.5" step="any"></div>
+<p class="note" id="measureStatus">Button dabao, phir right wali photo par do jagah tap karo.</p>
+</details>
+
+<details style="margin-top:10px"><summary>Tile ki detail badalni hai? (optional)</summary>
+<div class="num"><label for="tsize">Tile ka size — ek side (inch), aam taur par 24</label><input type="number" id="tsize" value="24" min="6" step="any"></div>
+<div class="num"><label for="perBox">Ek box mein kitni tiles</label><input type="number" id="perBox" value="4" min="1" step="any"></div>
+<div class="num"><label for="price">Ek box ka daam (₹)</label><input type="number" id="price" value="1450" min="0" step="any"></div>
+</details>
+</div>
 <div class="panel result"><div class="eyebrow">Preview</div>
 <canvas id="cv" width="800" height="560" style="width:100%;border-radius:18px;border:1px solid var(--line);background:#eef2f7;margin-top:10px"></canvas>
 <div class="big" id="bigResult" style="margin-top:14px">—</div><div class="bigsmall" id="bigLabel"></div>
@@ -223,6 +248,22 @@ function drawMeasure(){
    pts.forEach(pt=>{ctx.beginPath();ctx.arc(pt[0],pt[1],10,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();});
  }
 }
+
+const styleNames={marble:'White marble look',wood:'Wooden plank',grey:'Grey stone',beige:'Beige plain',pattern:'Blue pattern',black:'Black granite'};
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{
+ document.getElementById('style').value=b.dataset.style;
+ document.querySelectorAll('.sw').forEach(x=>x.style.borderColor='transparent');
+ b.style.borderColor='#111827';
+ document.getElementById('styleName').textContent=styleNames[b.dataset.style];
+ draw();
+});
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{
+ document.getElementById('l').value=b.dataset.l;
+ document.getElementById('w').value=b.dataset.w;
+ document.querySelectorAll('.preset').forEach(x=>{x.style.background='';x.style.color=''});
+ b.style.background='#111827';b.style.color='#fff';
+ draw();
+});
 draw();
 </script>
 <section class="prose"><h2 class="title">Ye visualizer kaise kaam karta hai?</h2>
