@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Add after buying the domain:
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://gharhisab.space/sitemap.xml
