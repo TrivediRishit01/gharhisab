@@ -95,6 +95,15 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
 <div class="num"><label for="tsize">Tile size — ek side (inch)</label><input type="number" id="tsize" value="24" min="6" step="any"></div>
 <div class="num"><label for="perBox">Tiles per box</label><input type="number" id="perBox" value="4" min="1" step="any"></div>
 <div class="num"><label for="price">Price per box (₹)</label><input type="number" id="price" value="1450" min="0" step="any"></div>
+<div class="num"><label>📏 Photo se approx naap (3 step)</label>
+<p class="hint" style="margin:0 0 10px">Pehle photo mein koi jaani hui cheez naapo — jaise darwaze ki chaudaai (aam taur par 3 ft) ya unchaai (7 ft). Phir room ki length aur width par tap karo. Photo par tap karke do point lagao.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="btn btn-glass mbtn" data-m="ref">1. Reference naapo</button>
+<button type="button" class="btn btn-glass mbtn" data-m="len">2. Length naapo</button>
+<button type="button" class="btn btn-glass mbtn" data-m="wid">3. Width naapo</button>
+</div></div>
+<div class="num"><label for="refFt">Reference ki asal lambai (ft) — darwaza chaudaai 3, unchaai 7</label><input type="number" id="refFt" value="3" min="0.5" step="any"></div>
+<p class="note" id="measureStatus">Step 1 chuno, phir preview photo par do jagah tap karo.</p>
 <p class="note">Tip: photo seedha floor ki taraf se lo, jaise darwaze par khade hokar room dekh rahe ho — preview sabse sahi lagega.</p></div>
 <div class="panel result"><div class="eyebrow">Preview</div>
 <canvas id="cv" width="800" height="560" style="width:100%;border-radius:18px;border:1px solid var(--line);background:#eef2f7;margin-top:10px"></canvas>
@@ -153,7 +162,7 @@ function draw(){
      ctx.strokeStyle=st.grout;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);p.slice(1).forEach(q=>ctx.lineTo(q[0],q[1]));ctx.closePath();ctx.stroke();
    }
  }
- ctx.restore();ctx.globalAlpha=1;
+ ctx.restore();ctx.globalAlpha=1;drawMeasure();
  // estimate
  const area=L*W,tileArea=t*t,tiles=Math.ceil(area/tileArea*1.10);
  const perBox=Math.max(1,parseFloat(document.getElementById('perBox').value)||4);
@@ -171,6 +180,49 @@ document.getElementById('photo').addEventListener('change',e=>{
 document.getElementById('download').onclick=()=>{
  const a=document.createElement('a');a.download='gharhisab-tile-preview.png';a.href=cv.toDataURL('image/png');a.click();
 };
+
+let measureMode=null,points={ref:[],len:[],wid:[]},pxPerFt=0;
+const statusEl=document.getElementById('measureStatus');
+function paintMeasureBtns(){document.querySelectorAll('.mbtn').forEach(b=>{const on=b.dataset.m===measureMode;b.style.background=on?'#111827':'';b.style.color=on?'#fff':''})}
+document.querySelectorAll('.mbtn').forEach(b=>b.onclick=()=>{measureMode=b.dataset.m;points[measureMode]=[];paintMeasureBtns();
+ statusEl.textContent=measureMode==='ref'?'Photo par reference ke dono kinaro par tap karo (jaise darwaze ke left-right kinare).':measureMode==='len'?'Photo par room ki length ke dono kinaro par tap karo.':'Photo par room ki width ke dono kinaro par tap karo.';draw();});
+function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+cv.addEventListener('click',e=>{
+ if(!measureMode)return;
+ const r=cv.getBoundingClientRect();
+ const x=(e.clientX-r.left)*800/r.width,y=(e.clientY-r.top)*560/r.height;
+ points[measureMode].push([x,y]);
+ if(points[measureMode].length>2)points[measureMode]=points[measureMode].slice(-2);
+ if(points[measureMode].length===2){
+   const d=dist(points[measureMode][0],points[measureMode][1]);
+   if(measureMode==='ref'){
+     const refFt=parseFloat(document.getElementById('refFt').value)||3;
+     pxPerFt=d/refFt;
+     statusEl.textContent='Reference set ho gaya ✓ Ab Step 2: Length naapo chuno aur room ki length ke dono kinaro par tap karo.';
+   }else if(!pxPerFt){
+     statusEl.textContent='Pehle Step 1 mein reference naapo, tabhi photo se ft nikalega.';
+   }else{
+     const ft=d/pxPerFt;
+     if(measureMode==='len'){document.getElementById('l').value=ft.toFixed(1);statusEl.textContent='Approx length: '+ft.toFixed(1)+' ft ✓ Ab Step 3: Width naapo.';}
+     else{document.getElementById('w').value=ft.toFixed(1);statusEl.textContent='Approx width: '+ft.toFixed(1)+' ft ✓ Naap mil gaya — neeche tiles ka hisaab update ho gaya hai. Ye approx hai, final order se pehle tape se confirm karo.';}
+   }
+ }
+ draw();
+});
+function drawMeasure(){
+ const cols={ref:'#f59e0b',len:'#2f6bff',wid:'#22c7a9'};
+ const labels={ref:'Reference',len:'Length',wid:'Width'};
+ for(const k of ['ref','len','wid']){
+   const pts=points[k];if(!pts.length)continue;
+   ctx.strokeStyle=cols[k];ctx.fillStyle=cols[k];ctx.lineWidth=4;
+   if(pts.length===2){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);ctx.lineTo(pts[1][0],pts[1][1]);ctx.stroke();
+     let txt=labels[k];
+     if(k==='ref')txt+=' '+(parseFloat(document.getElementById('refFt').value)||3)+' ft';
+     else if(pxPerFt)txt+=' ≈ '+(dist(pts[0],pts[1])/pxPerFt).toFixed(1)+' ft';
+     ctx.font='800 22px system-ui';ctx.fillText(txt,(pts[0][0]+pts[1][0])/2-40,(pts[0][1]+pts[1][1])/2-12);}
+   pts.forEach(pt=>{ctx.beginPath();ctx.arc(pt[0],pt[1],10,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();});
+ }
+}
 draw();
 </script>
 <section class="prose"><h2 class="title">Ye visualizer kaise kaam karta hai?</h2>
