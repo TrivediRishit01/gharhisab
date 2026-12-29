@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tile Visualizer — Photo Par Tiles Lagakar Dekho | GharHisab</title>
+<meta name="description" content="Apne room ki photo par tiles lagakar dekho: marble, wooden, plain aur pattern tiles try karo, saath mein kitni tiles aur kitna kharcha lagega ye bhi jaano. Photo phone par hi rehti hai.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gharhisab.space/tile-visualizer/">
+<meta property="og:title" content="Tile Visualizer — Photo Par Tiles Lagakar Dekho | GharHisab">
+<meta property="og:description" content="Free tiles calculator: room size aur tile size daalo, jaano kitni tiles aur kitne box lagege, wastage ke saath. 2x2 ft tiles, box calculation aur cost estimate Hindi mein samjhaya gaya.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gharhisab.space/tile-visualizer/">
+<meta property="og:site_name" content="GharHisab">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23111'/%3E%3Cpath d='M22 52 50 26l28 26v28H60V60H40v20H22z' fill='white'/%3E%3C/svg%3E">
+<style>:root{--ink:#101828;--muted:#667085;--line:rgba(16,24,40,.09);--blue:#2f6bff;--mint:#22c7a9;--peach:#ffb37a;--radius:28px;--shadow:0 24px 70px rgba(31,53,102,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fbfcff;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;z-index:0}
+.b1{width:520px;height:520px;background:#bcd4ff;top:-180px;left:-120px}.b2{width:460px;height:460px;background:#ffe0c7;top:12%;right:-180px}.b3{width:520px;height:520px;background:#c9f5e9;bottom:-240px;left:28%}
+.wrap{position:relative;z-index:1;max-width:980px;margin:auto;padding:0 20px}
+nav{position:sticky;top:14px;z-index:20;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px 12px 18px;background:rgba(255,255,255,.68);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 12px 40px rgba(31,53,102,.10)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.03em;font-size:20px;color:var(--ink);text-decoration:none}
+.mark{width:38px;height:38px;border-radius:12px;background:#101828;color:#fff;display:grid;place-items:center;font-size:19px}
+.navlinks{display:flex;gap:22px;font-size:14px;font-weight:650}.navlinks a{color:#344054;text-decoration:none}.navlinks a:hover{color:var(--blue)}
+.btn{border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 20px;font-weight:800;font-size:15px;transition:.2s}
+.btn-dark{background:#101828;color:#fff}.btn-dark:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(16,24,40,.22)}
+.btn-glass{background:rgba(255,255,255,.72);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(14px)}
+.crumb{margin:30px 0 0;font-size:13.5px;color:var(--muted);font-weight:650}.crumb a{color:#344054;text-decoration:none}.crumb a:hover{color:var(--blue)}
+.hero{padding:26px 0 8px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.75);border:1px solid var(--line);backdrop-filter:blur(12px);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:750;color:#344054}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px rgba(34,199,169,.16)}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.02;letter-spacing:-.05em;margin:20px 0 16px;max-width:860px}
+h1 .grad{background:linear-gradient(92deg,#2f6bff,#22c7a9 55%,#ff9a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(16px,2.2vw,20px);line-height:1.6;color:var(--muted);max-width:760px;margin:0}
+.studio{margin:30px 0 10px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border-radius:34px;box-shadow:var(--shadow);padding:24px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+.panel{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:26px;padding:24px}
+.panel h2{margin:0 0 6px;font-size:24px;letter-spacing:-.03em}.hint{color:var(--muted);line-height:1.5;margin:0 0 16px;font-size:14.5px}
+.num{margin:14px 0}.num label{display:block;font-weight:750;font-size:13px;margin-bottom:7px;color:#344054}
+.num input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:#fff;font-size:16px;font-weight:700;color:var(--ink);outline:none}
+.num input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,107,255,.13)}
+.result{background:linear-gradient(160deg,rgba(219,234,255,.9),rgba(255,255,255,.82) 48%,rgba(255,231,214,.9));position:relative;overflow:hidden}
+.result:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(47,107,255,.18);filter:blur(50px);right:-90px;top:-90px}
+.result>*{position:relative}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:900;color:#475467}
+.big{font-size:clamp(34px,5vw,52px);letter-spacing:-.05em;font-weight:950;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.bigsmall{color:#475467;font-weight:700;line-height:1.55}
+.note{font-size:12.5px;color:#667085;line-height:1.5;margin-top:14px}
+section{padding:40px 0 4px}
+h2.title{font-size:clamp(27px,4vw,40px);letter-spacing:-.04em;line-height:1.1;margin:8px 0 14px}
+.prose p{color:#344054;line-height:1.75;font-size:16.5px;margin:0 0 16px}
+.prose li{color:#344054;line-height:1.7;font-size:16px;margin-bottom:8px}
+.prose a{color:var(--blue);font-weight:750}
+.formula{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:20px;padding:18px 20px;font-weight:800;font-size:16px;line-height:1.65;margin:18px 0;backdrop-filter:blur(14px)}
+.example{background:linear-gradient(160deg,rgba(219,234,255,.85),rgba(255,255,255,.8));border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:22px;margin:18px 0}
+.example h3{margin:0 0 10px;letter-spacing:-.02em}.example p{margin:0 0 8px;color:#344054;line-height:1.7}
+table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:18px 0;font-size:15px}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);line-height:1.5}
+th{background:rgba(47,107,255,.07);font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#344054}
+tr:last-child td{border-bottom:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.92);backdrop-filter:blur(18px);border-radius:26px;padding:24px;box-shadow:0 16px 44px rgba(31,53,102,.08);text-decoration:none;color:var(--ink);display:block;transition:.2s}
+.card:hover{transform:translateY(-2px)}.card .ico{font-size:28px;margin-bottom:12px}.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}.card p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px}
+details{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:10px 0;backdrop-filter:blur(14px)}
+summary{cursor:pointer;font-weight:850}details p{color:var(--muted);line-height:1.65}
+.disclaimer{margin:44px 0 0;background:rgba(255,255,255,.66);border:1px dashed rgba(16,24,40,.2);border-radius:22px;padding:20px 22px;color:var(--muted);line-height:1.65;font-size:14px}
+footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.foot a{color:#344054;text-decoration:none;font-weight:700;margin-right:16px}
+@media(max-width:860px){.navlinks{display:none}.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.studio{padding:14px;border-radius:28px}.panel{padding:20px}th,td{padding:11px 12px}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3324083262721861" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+<nav>
+  <a class="logo" href="/"><span class="mark">⌂</span>GharHisab</a>
+  <div class="navlinks"><a href="/#calculator">Calculators</a><a href="/#guides">Guides</a><a href="/#feedback">Feedback</a><a href="/about/">About</a></div>
+  <a class="btn btn-dark" href="/#calculator">Calculate free</a>
+</nav>
+<p class="crumb"><a href="/">Home</a> › Tile Visualizer</p>
+<header class="hero">
+  <span class="pill"><span class="dot"></span> Naya feature · Photo par try karo</span>
+  <h1>Photo par tiles lagakar dekho,<br><span class="grad">kharidne se pehle.</span></h1>
+  <p class="sub">Apne room ki photo lo ya upload karo, tile ka design chuno — floor par wahi tile bichhi hui dikhegi. Saath mein hisaab bhi milega: kitni tiles, kitne box, kitna kharcha. Photo aapke phone par hi rehti hai, kahin upload nahi hoti.</p>
+</header>
+<div class="studio"><div class="grid">
+<div class="panel"><h2>1. Photo aur tile chuno</h2><p class="hint">Camera se photo lo ya gallery se chuno. Phir design badal-badal kar dekho.</p>
+<div class="num"><label for="photo">Room ki photo (camera / gallery)</label><input type="file" id="photo" accept="image/*" capture="environment"></div>
+<div class="num"><label for="style">Tile design</label><select id="style" style="width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:#fff;font-size:16px;font-weight:700">
+<option value="marble">White marble look</option><option value="wood">Wooden plank</option><option value="grey">Grey stone</option><option value="beige">Beige plain</option><option value="pattern">Blue pattern</option><option value="black">Black granite</option></select></div>
+<div class="num"><label for="l">Room length (ft)</label><input type="number" id="l" value="12" min="1" step="any"></div>
+<div class="num"><label for="w">Room width (ft)</label><input type="number" id="w" value="10" min="1" step="any"></div>
+<div class="num"><label for="tsize">Tile size — ek side (inch)</label><input type="number" id="tsize" value="24" min="6" step="any"></div>
+<div class="num"><label for="perBox">Tiles per box</label><input type="number" id="perBox" value="4" min="1" step="any"></div>
+<div class="num"><label for="price">Price per box (₹)</label><input type="number" id="price" value="1450" min="0" step="any"></div>
+<p class="note">Tip: photo seedha floor ki taraf se lo, jaise darwaze par khade hokar room dekh rahe ho — preview sabse sahi lagega.</p></div>
+<div class="panel result"><div class="eyebrow">Preview</div>
+<canvas id="cv" width="800" height="560" style="width:100%;border-radius:18px;border:1px solid var(--line);background:#eef2f7;margin-top:10px"></canvas>
+<div class="big" id="bigResult" style="margin-top:14px">—</div><div class="bigsmall" id="bigLabel"></div>
+<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-dark" id="download">Photo download karo</button><a class="btn btn-glass" href="/tiles-calculator/">Tiles calculator →</a></div>
+<p class="note">Preview andaza hai — asal rang aur chamak dukaan par sample dekh kar hi final karo. Hisab mein 10% wastage joda gaya hai.</p></div>
+</div></div>
+<script>
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const num=(n,d=0)=>Number(n).toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d});
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let img=null;
+const styles={
+ marble:{base:'#f4f6f8',vein:'rgba(120,135,155,.55)',grout:'#c9d2dc'},
+ wood:{base:'#b07a45',vein:'rgba(90,55,25,.5)',grout:'#8a5a30'},
+ grey:{base:'#9aa3ad',vein:'rgba(70,80,92,.45)',grout:'#7c858f'},
+ beige:{base:'#e8dcc8',vein:'rgba(180,160,125,.4)',grout:'#cfc0a4'},
+ pattern:{base:'#dbeafe',vein:'rgba(37,99,235,.65)',grout:'#93c5fd'},
+ black:{base:'#26292e',vein:'rgba(220,225,235,.5)',grout:'#454a52'}};
+function drawSample(){
+ const g=ctx.createLinearGradient(0,0,0,560);g.addColorStop(0,'#e8eef6');g.addColorStop(.55,'#f7f3ea');g.addColorStop(1,'#e5ddcf');
+ ctx.fillStyle=g;ctx.fillRect(0,0,800,560);
+ ctx.fillStyle='#d7e3f2';ctx.fillRect(90,70,220,240);
+ ctx.strokeStyle='#aebfd4';ctx.lineWidth=8;ctx.strokeRect(90,70,220,240);
+ ctx.fillStyle='#cbbfa9';ctx.fillRect(520,150,190,160);
+ ctx.fillStyle='#8a94a3';ctx.font='700 24px system-ui';ctx.fillText('Sample room — apni photo lagao',215,50);
+}
+function draw(){
+ ctx.clearRect(0,0,800,560);
+ if(img){const s=Math.max(800/img.width,560/img.height),w=img.width*s,h=img.height*s;ctx.drawImage(img,(800-w)/2,(560-h)/2,w,h);}
+ else drawSample();
+ const L=parseFloat(document.getElementById('l').value)||12,W=parseFloat(document.getElementById('w').value)||10;
+ const t=(parseFloat(document.getElementById('tsize').value)||24)/12;
+ const cols=Math.max(1,Math.round(L/t)),rows=Math.max(1,Math.round(W/t));
+ const st=styles[document.getElementById('style').value];
+ // floor polygon (perspective trapezoid)
+ const y0=330,y1=560,xTopL=150,xTopR=650,xBotL=20,xBotR=780;
+ ctx.save();
+ ctx.beginPath();ctx.moveTo(xTopL,y0);ctx.lineTo(xTopR,y0);ctx.lineTo(xBotR,y1);ctx.lineTo(xBotL,y1);ctx.closePath();ctx.clip();
+ ctx.globalAlpha=.92;ctx.fillStyle=st.base;ctx.fillRect(0,y0,800,y1-y0);
+ // tile cells with perspective rows
+ for(let r=0;r<rows;r++){
+   const f0=r/rows,f1=(r+1)/rows;
+   const yy0=y0+(y1-y0)*Math.pow(f0,1.35),yy1=y0+(y1-y0)*Math.pow(f1,1.35);
+   const xl0=xTopL+(xBotL-xTopL)*f0,xr0=xTopR+(xBotR-xTopR)*f0;
+   const xl1=xTopL+(xBotL-xTopL)*f1,xr1=xTopR+(xBotR-xTopR)*f1;
+   for(let c=0;c<cols;c++){
+     const a=c/cols,b=(c+1)/cols;
+     const p=[[xl0+(xr0-xl0)*a,yy0],[xl0+(xr0-xl0)*b,yy0],[xl1+(xr1-xl1)*b,yy1],[xl1+(xr1-xl1)*a,yy1]];
+     ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);p.slice(1).forEach(q=>ctx.lineTo(q[0],q[1]));ctx.closePath();
+     ctx.fillStyle=st.base;ctx.fill();
+     // simple veins / pattern
+     ctx.strokeStyle=st.vein;ctx.lineWidth=1.4;ctx.beginPath();
+     const mx=(p[0][0]+p[2][0])/2,my=(p[0][1]+p[2][1])/2;
+     ctx.moveTo(p[0][0]+6,my);ctx.quadraticCurveTo(mx,my-8,p[1][0]-6,my+4);ctx.stroke();
+     ctx.strokeStyle=st.grout;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);p.slice(1).forEach(q=>ctx.lineTo(q[0],q[1]));ctx.closePath();ctx.stroke();
+   }
+ }
+ ctx.restore();ctx.globalAlpha=1;
+ // estimate
+ const area=L*W,tileArea=t*t,tiles=Math.ceil(area/tileArea*1.10);
+ const perBox=Math.max(1,parseFloat(document.getElementById('perBox').value)||4);
+ const price=parseFloat(document.getElementById('price').value)||0;
+ const boxes=Math.ceil(tiles/perBox);
+ document.getElementById('bigResult').textContent=boxes+' boxes';
+ document.getElementById('bigLabel').textContent=tiles+' tiles for '+num(area)+' sq ft (layout lagbhag '+cols+' × '+rows+' tiles, 10% wastage ke saath) · approx '+inr(boxes*price);
+}
+document.getElementById('photo').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ const url=URL.createObjectURL(f);const im=new Image();
+ im.onload=()=>{img=im;draw();};im.src=url;
+});
+['style','l','w','tsize','perBox','price'].forEach(id=>document.getElementById(id).addEventListener('input',draw));
+document.getElementById('download').onclick=()=>{
+ const a=document.createElement('a');a.download='gharhisab-tile-preview.png';a.href=cv.toDataURL('image/png');a.click();
+};
+draw();
+</script>
+<section class="prose"><h2 class="title">Ye visualizer kaise kaam karta hai?</h2>
+<p>Aapki photo browser mein hi khulti hai — server par upload nahi hoti, isliye privacy safe hai. Photo ke neeche wale hisse (floor) par chuni hui tile ka pattern perspective ke saath bichha diya jata hai, bilkul jaise asal mein tiles lagi hon. Room ka length-width daalne se layout bhi asal hisaab se banta hai: 12 ft lambe room mein 2 ft wali <b>6 tiles</b> aayengi, 10 ft chaude mein <b>5 tiles</b> — yani 6 × 5 ka layout.</p>
+<p>Design pasand aaye to preview photo download karke mistri ya dukaan-daar ko WhatsApp par bhej sakte ho, taaki wahi rang aur pattern mile jo aapne chuna hai.</p></section>
+<section class="prose"><h2 class="title">Kaunsi tile kahan achhi lagti hai?</h2>
+<ul>
+<li><b>White marble look:</b> Living room aur bedroom mein room bada aur roshan lagta hai.</li>
+<li><b>Wooden plank:</b> Bedroom mein garam, cozy feel; aajkal sabse zyada chal raha hai.</li>
+<li><b>Grey stone:</b> Kitchen aur balcony ke liye mazboot look, gandagi kam dikhti hai.</li>
+<li><b>Beige plain:</b> Har furniture ke saath jamta hai, safe choice hai.</li>
+<li><b>Blue pattern:</b> Bathroom ya balcony mein character lata hai.</li>
+<li><b>Black granite:</b> Premium look, lekin chhote room ko aur chhota dikha sakta hai.</li>
+</ul></section>
+<section><span class="pill">FAQ</span><h2 class="title">Aksar puche jaane wale sawal</h2>
+<details><summary>Kya meri photo kahin upload hoti hai?</summary><p>Nahi. Photo sirf aapke phone ke browser mein khulti hai aur wahin preview banta hai. Hum photo dekh bhi nahi sakte.</p></details>
+<details><summary>Preview asal jaisa hoga?</summary><p>Preview rang aur pattern ka andaza deta hai. Asal tile ki chamak, texture aur exact shade dukaan par sample dekh kar hi final karein.</p></details>
+<details><summary>Photo se room ka size apne aap naap sakta hai?</summary><p>Abhi nahi — size aapko daalna hoga. Photo mein scale nahi hota, isliye exact naap ke liye tape hi sahi hai. Aage hum reference-object wala approx measurement jodne ki koshish karenge.</p></details>
+<details><summary>Hisab mein wastage joda hai?</summary><p>Haan, 10% wastage jod kar tiles aur boxes bataye jate hain, taaki cutting-breakage mein kaam na ruke.</p></details></section>
+<section><span class="pill">Related</span><h2 class="title">Ye bhi kaam aayega</h2><div class="cards">
+<a class="card" href="/tiles-calculator/"><div class="ico">▦</div><h3>Tiles Calculator</h3><p>Poora hisaab guide ke saath.</p></a>
+<a class="card" href="/flooring-cost/"><div class="ico">🪵</div><h3>Flooring Cost</h3><p>Flooring ka kharcha samjho.</p></a>
+<a class="card" href="/#feedback"><div class="ico">💬</div><h3>Feedback do</h3><p>Visualizer kaisa laga, batao.</p></a>
+</div></section>
+<div class="disclaimer"><b>Disclaimer:</b> Preview sirf andaza hai, asal tile ka rang-shade sample se alag ho sakta hai. Rates aam Indian market estimates hain. Material order karne se pehle mistri/contractor se measurement aur quantity confirm karein. GharHisab ke owner Rishit Trivedi hain, Ahmedabad se — sampark: contact@gharhisab.space</div>
+<footer><div class="foot"><div><b style="color:var(--ink)">GharHisab</b> · Ghar banane ka hisab, bina jhanjhat.<br>Contact: <a href="mailto:contact@gharhisab.space">contact@gharhisab.space</a></div>
+<div><a href="/#calculator">Calculators</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></div></div></footer>
+</div>
+</body>
+</html>
