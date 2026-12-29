@@ -92,7 +92,7 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
 <div class="wrap">
 <nav>
   <a class="logo" href="#"><span class="mark">⌂</span>GharHisab</a>
-  <div class="navlinks"><a href="#calculator">Calculators</a><a href="#guides">Guides</a><a href="#faq">FAQ</a><a href="#about">About</a></div>
+  <div class="navlinks"><a href="#calculator">Calculators</a><a href="#guides">Guides</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#feedback">Feedback</a></div>
   <a class="btn btn-dark" href="#calculator">Calculate free</a>
 </nav>
 
@@ -101,10 +101,19 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
   <h1>Ghar banane ka hisab,<br><span class="grad">bina jhanjhat.</span></h1>
   <p class="sub">Tiles, paint, cement, bricks, steel or your full house cost — move a slider, get a clear estimate in seconds, and share it with your mistri or family on WhatsApp.</p>
   <div class="herocta"><a class="btn btn-dark" href="#calculator">Start calculating ↓</a><button class="btn btn-glass" id="heroShare">Share on WhatsApp</button></div>
-  <div class="trust"><span>✓ No sign-up</span><span>✓ Works on any phone</span><span>✓ Prices you can edit</span><span>✓ Free forever</span></div>
+  <div class="trust"><span>✓ No sign-up</span><span>✓ Works on any phone</span><span>✓ Prices you can edit</span><span>✓ Free for a limited time</span></div>
 </header>
 
 <main class="studio" id="calculator" aria-label="Construction calculators">
+  <div class="field" style="margin-bottom:14px"><label>Main kaun hoon? (Who is calculating?)</label>
+    <div id="userType" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn btn-glass utype" data-ut="Homeowner">🏠 Homeowner</button>
+      <button type="button" class="btn btn-glass utype" data-ut="Contractor">👷 Contractor</button>
+      <button type="button" class="btn btn-glass utype" data-ut="Mistri">🧱 Mistri</button>
+      <button type="button" class="btn btn-glass utype" data-ut="Student/Other">🎓 Student / Other</button>
+    </div>
+    <p class="note">Ye batane se hum samajhte hain ki site kiske kaam aa rahi hai — homeowner ke liye sahi budget, aur contractor ke liye client ko saaf estimate dikhana aasan hota hai.</p>
+  </div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="grid">
     <div class="panel">
@@ -148,14 +157,25 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
   <details><summary>How many tiles do I need for a 12 × 10 ft room?</summary><p>The floor is 120 sq ft. With 2 × 2 ft tiles (4 sq ft each) you need 30 tiles before wastage, so buy about 33 tiles or the equivalent number of boxes. Try it in the tile calculator above with your exact tile size.</p></details>
   <details><summary>How much cement is needed for concrete?</summary><p>It depends on the mix grade and volume. The cement calculator converts your slab size into bags, sand and aggregate using standard dry-volume and mix-ratio maths.</p></details>
   <details><summary>Are these estimates accurate enough to order material?</summary><p>They are good for budgeting and checking quotes. For final ordering, confirm on-site measurements, deductions for doors/windows and the exact product coverage with your contractor.</p></details>
-  <details><summary>Is GharHisab free?</summary><p>Yes. The calculators are free and need no sign-up. In future the site may show ads to keep it free.</p></details>
+  <details><summary>Is GharHisab free?</summary><p>Yes — the calculators are free for a limited time during our pre-launch period, with no sign-up. Later, some features may become paid or ad-supported, and we will announce any change clearly before it happens.</p></details>
 </section>
 
-<div class="prelaunch">
-  <span class="pill">Pre-launch</span>
-  <h2>Help us build the calculator India actually needs.</h2>
-  <p>We are testing GharHisab with homeowners, mistris and contractors before launch. Tell us which calculator you want next — staircase, marble, false ceiling, or something else — on WhatsApp.</p>
-  <div class="actions"><button class="btn btn-wa" id="feedbackBtn">Give feedback on WhatsApp</button><a class="btn btn-glass" href="#calculator">Try a calculator</a></div>
+<div class="prelaunch" id="feedback">
+  <span class="pill">Feedback</span>
+  <h2>2 minute ka feedback — site ko behtar banayein.</h2>
+  <p>Sirf tick karna hai, likhna kuch nahi. Isse humein pata chalega kaun use kar raha hai aur kya sudharna hai.</p>
+  <form id="feedbackForm" style="text-align:left;display:grid;gap:14px;max-width:640px;margin:18px auto 0">
+    <div class="field"><label>1. Aap kaun hain?</label><select id="fb-who" required><option value="">Chunein…</option><option>Homeowner</option><option>Contractor</option><option>Mistri</option><option>Student</option><option>Other</option></select></div>
+    <div class="field"><label>2. Kaunsa calculator use kiya?</label><select id="fb-calc" required><option value="">Chunein…</option><option>Tiles</option><option>Paint</option><option>Cement</option><option>Bricks</option><option>Steel</option><option>House cost</option><option>Abhi koi nahi</option></select></div>
+    <div class="field"><label>3. Estimate kaam ka laga?</label><select id="fb-useful" required><option value="">Chunein…</option><option>Haan, bahut kaam ka</option><option>Thoda kaam ka</option><option>Nahi</option></select></div>
+    <div class="field"><label>4. Rate/quantity market se kitna mila?</label><select id="fb-accuracy" required><option value="">Chunein…</option><option>Bilkul sahi</option><option>Thoda upar-neeche</option><option>Bahut farak tha</option><option>Pata nahi</option></select></div>
+    <div class="field"><label>5. Agar aap contractor/mistri hain, to ye client ke liye kaise faydemand hai?</label><select id="fb-benefit"><option value="">Chunein… (sirf contractor/mistri)</option><option>Client ko saaf estimate dikha sakta hoon</option><option>Material ka hisaab jaldi hota hai</option><option>Quote par bharosa badhta hai</option><option>Abhi fayda nahi dikha</option></select></div>
+    <div class="field"><label>6. Agla calculator kaunsa chahiye?</label><select id="fb-next" required><option value="">Chunein…</option><option>Staircase</option><option>Marble / granite</option><option>False ceiling</option><option>Putty / POP</option><option>Doors &amp; windows</option><option>Water tank</option></select></div>
+    <div class="field"><label>7. Kya aap ye site kisi ko bhejenge?</label><select id="fb-share" required><option value="">Chunein…</option><option>Haan</option><option>Shayad</option><option>Nahi</option></select></div>
+    <button class="btn btn-wa" type="submit">Feedback bhejein ✓</button>
+    <p class="note" id="fb-status">Deep link: gharhisab.space/#feedback — ye link kisi ko bhi bhej sakte hain.</p>
+  </form>
+</div>
 </div>
 
 <section id="about" style="padding-top:10px">
@@ -193,8 +213,9 @@ const CALCS = {
    {id:"price",label:"Price per box (₹)",val:1450,type:"num"},
    {id:"waste",label:"Wastage",unit:"%",min:0,max:20,val:10,step:1,type:"range"}],
   calc:v=>{const area=v.l*v.w,tileArea=(v.tw/12)*(v.th/12),tiles=Math.ceil(area/tileArea*(1+v.waste/100)),boxes=Math.ceil(tiles/v.perBox),cost=boxes*v.price;
-   return{big:boxes+" boxes",label:`${tiles} tiles for ${num(area)} sq ft (incl. ${v.waste}% wastage)`,cost,
-    stats:[[num(area)+" sq ft","Area to cover"],[tiles+" tiles","Tiles needed"],[inr(cost),"Estimated cost"],[inr(cost/Math.max(area,1))+"/sq ft","Cost per sq ft"]],
+   const alongL=v.l/(v.tw/12),alongW=v.w/(v.th/12);
+   return{big:boxes+" boxes",label:`${tiles} tiles for ${num(area)} sq ft (incl. ${v.waste}% wastage). Reference: ${num(v.l,1)} ft length = ${num(alongL,1)} tiles of ${num(v.tw/12,1)} ft, ${num(v.w,1)} ft width = ${num(alongW,1)} tiles — layout lagbhag ${num(alongL,1)} × ${num(alongW,1)} tiles.`,cost,
+    stats:[[num(area)+" sq ft","Area to cover"],[num(alongL,1)+" × "+num(alongW,1),"Tiles layout (length × width)"],[tiles+" tiles","Tiles needed incl. wastage"],[inr(cost),"Estimated cost"],[inr(cost/Math.max(area,1))+"/sq ft","Cost per sq ft"]],
     bar:Math.min(100,area/4),barLabel:"Room size",summary:`Tiles: ${boxes} boxes (${tiles} tiles) for a ${v.l}×${v.w} ft room. Estimated cost ${inr(cost)}.`,
     preview:()=>{const cols=Math.max(3,Math.min(12,Math.round(v.l/(v.tw/12)))),rows=Math.max(2,Math.min(7,Math.round(v.w/(v.th/12))));
       return `<div class="tilegrid" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">${"<i></i>".repeat(cols*rows)}</div>`}}}},
@@ -290,17 +311,32 @@ function update(){
 function waLink(text){return CONFIG.whatsappNumber?`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`:`https://wa.me/?text=${encodeURIComponent(text)}`}
 $("waShare").onclick=()=>window.open(waLink(lastSummary),"_blank");
 $("heroShare").onclick=()=>window.open(waLink("Try GharHisab — free construction calculators for Indian homes: tiles, paint, cement, bricks, steel and house cost."),"_blank");
-$("feedbackBtn").onclick=()=>window.open(waLink("Hi GharHisab team, my feedback / calculator request is: "),"_blank");
 $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(lastSummary);toast("Estimate copied ✓")}catch{toast("Copy not available on this browser")}};
 $("saveBtn").onclick=async()=>{
  const saved=JSON.parse(localStorage.getItem("gharhisab-estimates")||"[]");
- saved.push({calculator:current,summary:lastSummary,at:new Date().toISOString()});
+ saved.push({calculator:current,userType:userType||"unknown",summary:lastSummary,at:new Date().toISOString()});
  localStorage.setItem("gharhisab-estimates",JSON.stringify(saved));
  if(CONFIG.supabaseUrl&&CONFIG.supabaseAnonKey){
-   try{await fetch(CONFIG.supabaseUrl+"/rest/v1/estimates",{method:"POST",headers:{apikey:CONFIG.supabaseAnonKey,Authorization:"Bearer "+CONFIG.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({calculator:current,summary:lastSummary})})}catch(e){}
+   try{await fetch(CONFIG.supabaseUrl+"/rest/v1/estimates",{method:"POST",headers:{apikey:CONFIG.supabaseAnonKey,Authorization:"Bearer "+CONFIG.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({calculator:current,summary:(userType?("["+userType+"] "):"")+lastSummary})})}catch(e){}
  }
  toast("Estimate saved on this device ✓");
 };
+
+let userType=localStorage.getItem("gharhisab-user-type")||"";
+function paintUserType(){document.querySelectorAll(".utype").forEach(b=>{const on=b.dataset.ut===userType;b.style.background=on?"#111827":"";b.style.color=on?"#fff":""})}
+document.querySelectorAll(".utype").forEach(b=>b.onclick=()=>{userType=b.dataset.ut;localStorage.setItem("gharhisab-user-type",userType);paintUserType();const w=$("fb-who");if(w&&[...w.options].some(o=>o.value===userType))w.value=userType;toast("Dhanyavaad ✓")});
+paintUserType();
+$("feedbackForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const msg=["GharHisab feedback","Who: "+$("fb-who").value,"Calculator: "+$("fb-calc").value,"Useful: "+$("fb-useful").value,"Accuracy: "+$("fb-accuracy").value,"Contractor benefit: "+($("fb-benefit").value||"-"),"Next calculator: "+$("fb-next").value,"Will share: "+$("fb-share").value].join("\n");
+ let sent=false;
+ if(CONFIG.supabaseUrl&&CONFIG.supabaseAnonKey){
+   try{const r=await fetch(CONFIG.supabaseUrl+"/rest/v1/feedback",{method:"POST",headers:{apikey:CONFIG.supabaseAnonKey,Authorization:"Bearer "+CONFIG.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({message:msg})});sent=r.ok}catch(err){}
+ }
+ $("fb-status").textContent=sent?"Feedback mil gaya, dhanyavaad ✓":"Feedback taiyaar hai — WhatsApp par bhejne ke liye button dabayein.";
+ if(!sent)window.open(waLink(msg),"_blank"); else toast("Feedback mil gaya ✓");
+ e.target.reset();
+});
 render();
 </script>
 </body>
