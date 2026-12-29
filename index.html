@@ -250,14 +250,14 @@ const CALCS = {
     preview:()=>`<div style="font-size:34px">⚙️</div><div>${num(kg)} kg steel</div>`}}},
  house:{icon:"🏠",name:"House cost",title:"House construction cost",hint:"A realistic budget range for building your home.",
   fields:[
-   {id:"area",label:"Built-up area",unit:"sq ft",min:400,max:6000,val:1500,step:50,type:"range"},
+   {id:"area",label:"Area of one floor",unit:"sq ft",min:300,max:4000,val:1000,step:50,type:"range"},
    {id:"tier",label:"Finish level",type:"select",val:"1950",options:[["1650","Basic · ₹1,650/sq ft"],["1950","Standard · ₹1,950/sq ft"],["2450","Premium · ₹2,450/sq ft"]]},
    {id:"floors",label:"Floors",val:2,type:"num"}],
-  calc:v=>{const rate=Number(v.tier),total=v.area*rate,low=total*.92,high=total*1.1;
-   return{big:lakh(total),label:`approx. ${lakh(low)} – ${lakh(high)} for ${num(v.area)} sq ft`,cost:total,
-    stats:[[inr(rate)+"/sq ft","Rate used"],[lakh(total*.38),"Structure (~38%)"],[lakh(total*.42),"Finishing (~42%)"],[lakh(total*.20),"Services & other (~20%)"]],
-    bar:Math.min(100,v.area/45),barLabel:"House size",summary:`House cost: about ${lakh(total)} (range ${lakh(low)}–${lakh(high)}) for ${num(v.area)} sq ft at ${inr(rate)}/sq ft.`,
-    preview:()=>`<div style="width:100%"><div style="font-size:32px">🏠</div><div>${"▰".repeat(Math.max(1,Math.min(4,v.floors)))} ${v.floors} floor(s) · ${num(v.area)} sq ft</div></div>`}}}
+  calc:v=>{const rate=Number(v.tier),floors=Math.max(1,Math.round(v.floors||1)),built=v.area*floors,total=built*rate,low=total*.92,high=total*1.1;
+   return{big:lakh(total),label:`approx. ${lakh(low)} – ${lakh(high)} for ${num(built)} sq ft (${floors} floor${floors>1?"s":""} × ${num(v.area)} sq ft)`,cost:total,
+    stats:[[num(built)+" sq ft","Total built-up area"],[inr(rate)+"/sq ft","Rate used"],[lakh(total*.38),"Structure (~38%)"],[lakh(total*.42),"Finishing (~42%)"],[lakh(total*.20),"Services & other (~20%)"]],
+    bar:Math.min(100,built/45),barLabel:"House size",summary:`House cost: about ${lakh(total)} (range ${lakh(low)}–${lakh(high)}) for ${num(built)} sq ft total (${floors} floor${floors>1?"s":""} of ${num(v.area)} sq ft each) at ${inr(rate)}/sq ft.`,
+    preview:()=>`<div style="width:100%"><div style="font-size:32px">🏠</div><div>${"▰".repeat(Math.max(1,Math.min(4,floors)))} ${floors} floor(s) · ${num(built)} sq ft total</div></div>`}}}
 };
 
 let current="tiles", values={}, lastSummary="";
