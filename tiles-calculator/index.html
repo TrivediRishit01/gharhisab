@@ -39,7 +39,7 @@ h1 .grad{background:linear-gradient(92deg,#2f6bff,#22c7a9 55%,#ff9a5c);-webkit-b
 .panel{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:26px;padding:24px}
 .panel h2{margin:0 0 6px;font-size:24px;letter-spacing:-.03em}.hint{color:var(--muted);line-height:1.5;margin:0 0 16px;font-size:14.5px}
 .num{margin:14px 0}.num label{display:block;font-weight:750;font-size:13px;margin-bottom:7px;color:#344054}
-.num input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:#fff;font-size:16px;font-weight:700;color:var(--ink);outline:none}
+.num select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:#fff;font-size:16px;font-weight:700;color:var(--ink);outline:none}.num input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:#fff;font-size:16px;font-weight:700;color:var(--ink);outline:none}
 .num input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,107,255,.13)}
 .result{background:linear-gradient(160deg,rgba(219,234,255,.9),rgba(255,255,255,.82) 48%,rgba(255,231,214,.9));position:relative;overflow:hidden}
 .result:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(47,107,255,.18);filter:blur(50px);right:-90px;top:-90px}
@@ -66,6 +66,7 @@ tr:last-child td{border-bottom:0}
 details{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:10px 0;backdrop-filter:blur(14px)}
 summary{cursor:pointer;font-weight:850}details p{color:var(--muted);line-height:1.65}
 .disclaimer{margin:44px 0 0;background:rgba(255,255,255,.66);border:1px dashed rgba(16,24,40,.2);border-radius:22px;padding:20px 22px;color:var(--muted);line-height:1.65;font-size:14px}
+.shop{border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;background:rgba(255,255,255,.72)}.shop b{display:block}.shop span{color:var(--muted);font-size:13px;font-weight:650}.shop a{color:var(--blue);font-weight:850;text-decoration:none;font-size:14px}
 footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
 .foot a{color:#344054;text-decoration:none;font-weight:700;margin-right:16px}
@@ -88,8 +89,18 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
   <p class="sub">Room ka size aur tile ka size daalo — wastage jod kar bata denge kitni tiles aur kitne box kharidne hain, taaki kaam beech mein na ruke aur extra paisa bhi na lage.</p>
 </header>
 <div class="studio"><div class="grid">
-<div class="panel"><h2>Quick tiles estimate</h2><p class="hint">Floor area, tile size aur wastage — bas teen cheezein.</p><div class="num"><label for="in-0">Room length (ft)</label><input type="number" inputmode="decimal" id="in-0" value="12" min="0" step="any"></div><div class="num"><label for="in-1">Room width (ft)</label><input type="number" inputmode="decimal" id="in-1" value="10" min="0" step="any"></div><div class="num"><label for="in-2">Tile size — ek side (inch)</label><input type="number" inputmode="decimal" id="in-2" value="24" min="0" step="any"></div><div class="num"><label for="in-3">Tiles per box</label><input type="number" inputmode="decimal" id="in-3" value="4" min="0" step="any"></div><div class="num"><label for="in-4">Wastage (%)</label><input type="number" inputmode="decimal" id="in-4" value="10" min="0" step="any"></div><div class="num"><label for="in-5">Price per box (₹)</label><input type="number" inputmode="decimal" id="in-5" value="1450" min="0" step="any"></div>
-<p class="note">Rates sheher aur brand se badalte hain — apne local rate daalo, estimate turant update hoga.</p></div>
+<div class="panel"><h2>Quick tiles estimate</h2><p class="hint">Sheher aur tile size chuno — rate apne aap bhar jayega. Phir room ka size daalo.</p>
+<div class="num"><label for="city">Aapka sheher (city)</label><select id="city"></select></div>
+<div class="num"><label for="size">Tile ka size</label><select id="size"></select></div>
+<div class="num"><label for="rl">Room length (ft)</label><input type="number" inputmode="decimal" id="rl" value="12" min="0" step="any"></div>
+<div class="num"><label for="rw">Room width (ft)</label><input type="number" inputmode="decimal" id="rw" value="10" min="0" step="any"></div>
+<div class="num"><label for="tw">Tile width (inch)</label><input type="number" inputmode="decimal" id="tw" value="24" min="0" step="any"></div>
+<div class="num"><label for="th">Tile height (inch)</label><input type="number" inputmode="decimal" id="th" value="24" min="0" step="any"></div>
+<div class="num"><label for="pb">Tiles per box</label><input type="number" inputmode="decimal" id="pb" value="4" min="0" step="any"></div>
+<div class="num"><label for="ws">Wastage (%)</label><input type="number" inputmode="decimal" id="ws" value="10" min="0" step="any"></div>
+<div class="num"><label for="pr">Price per box (₹) — city rate se bhara, badal sakte hain</label><input type="number" inputmode="decimal" id="pr" value="950" min="0" step="any"></div>
+<div id="tileExtra"></div>
+<p class="note">Rate sheher ke aam market ka andaaz hai, pakka rate nahi. Dukaan ka rate mile to upar badal do, estimate turant update hoga.</p></div>
 <div class="panel result" aria-live="polite"><div class="eyebrow">Your estimate</div>
 <div class="big" id="bigResult">—</div><div class="bigsmall" id="bigLabel"></div>
 <div style="margin-top:20px"><a class="btn btn-dark" href="/#calculator">Full calculator kholo →</a></div>
@@ -98,11 +109,54 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
 <script>
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const num=(n,d=0)=>Number(n).toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d});
-function calc(){const v=[...document.querySelectorAll('.panel input')].map(e=>parseFloat(e.value)||0);
-const r=((l,w,t,pb,ws,pr)=>{const area=l*w,ta=(t/12)*(t/12),tiles=Math.ceil(area/ta*(1+ws/100)),boxes=Math.ceil(tiles/Math.max(pb,1));return [boxes+' boxes', tiles+' tiles for '+num(area)+' sq ft (incl. '+ws+'% wastage) · approx '+inr(boxes*pr)]})(...v);
-document.getElementById('bigResult').textContent=r[0];
-document.getElementById('bigLabel').textContent=r[1];}
-document.querySelectorAll('.panel input').forEach(e=>e.addEventListener('input',calc));calc();
+/* Indicative retail ranges (andaaz): base per sq ft by size x city factor.
+   Basis: 2026 Indian market guides, 2x2 vitrified retail ~Rs40-85/sq ft mid-range. */
+const TILE_CITIES={"Ahmedabad":.95,"Surat":.92,"Delhi":1.10,"Mumbai":1.15,"Bangalore":1.10,"Pune":1.05,"Hyderabad":1.05,"Chennai":1.05,"Kolkata":1.0,"Jaipur":.95,"Lucknow":.92,"Indore":.93,"Other / All India":1.0};
+const TILE_SIZES={
+ "1x1":{label:"1 × 1 ft (floor/wall)",tw:12,th:12,perBox:10,low:30,high:55},
+ "16x16":{label:"16 × 16 inch (wall/bathroom)",tw:16,th:16,perBox:5,low:35,high:60},
+ "2x2":{label:"2 × 2 ft (sabse common floor)",tw:24,th:24,perBox:4,low:40,high:85},
+ "2x4":{label:"2 × 4 ft (bada floor)",tw:24,th:48,perBox:2,low:55,high:110},
+ "32x32":{label:"32 × 32 inch (premium floor)",tw:32,th:32,perBox:3,low:60,high:120}};
+const $=id=>document.getElementById(id);
+$("city").innerHTML=Object.keys(TILE_CITIES).map(c=>`<option ${c==="Ahmedabad"?"selected":""}>${c}</option>`).join("");
+$("size").innerHTML=Object.entries(TILE_SIZES).map(([k,z])=>`<option value="${k}" ${k==="2x2"?"selected":""}>${z.label}</option>`).join("");
+function tileRate(){const f=TILE_CITIES[$("city").value]||1,z=TILE_SIZES[$("size").value];
+ const low=z.low*f,high=z.high*f,mid=(low+high)/2,cover=z.perBox*(z.tw/12)*(z.th/12);
+ return{z,low,high,cover,boxLow:low*cover,boxHigh:high*cover,boxMid:Math.round(mid*cover/10)*10}}
+function mapsLink(q){return "https://www.google.com/maps/search/"+encodeURIComponent(q)}
+function applyRate(fill=true){const city=$("city").value,r=tileRate(),z=r.z;
+ if(fill){$("tw").value=z.tw;$("th").value=z.th;$("pb").value=z.perBox;$("pr").value=r.boxMid}
+ const cityQ=city==="Other / All India"?"near me":("in "+city);
+ const tiers=[
+  ["💰 Budget dukaan (andaaz)",r.boxLow,(r.boxLow+r.boxMid)/2,"wholesale tiles shop "+cityQ],
+  ["🏪 Medium dukaan (andaaz)",(r.boxLow+r.boxMid)/2,(r.boxMid+r.boxHigh)/2,"tiles shop "+cityQ],
+  ["✨ Premium showroom (andaaz)",(r.boxMid+r.boxHigh)/2,r.boxHigh*1.4,"premium tiles showroom "+cityQ]];
+ $("tileExtra").innerHTML=`
+  <div class="shop"><b>${city} mein is size ka aam rate (andaaz): ${inr(r.low)}–${inr(r.high)} per sq ft</b>
+  <span>Ek box (${z.perBox} tiles, ~${num(r.cover,1)} sq ft) lagbhag ${inr(r.boxLow)}–${inr(r.boxHigh)} ka padta hai. Price mein beech wala rate (${inr(r.boxMid)}) bhara hai.</span></div>
+  <h3 style="margin:18px 0 4px">Paas ki dukanein — saste se mehenge (andaaz)</h3>
+  <p class="note" style="margin-top:0">Dukanein apna pakka rate online nahi dalti, isliye ye sirf andaaz hai. Map par dukaan dekho, call karke ya jaakar pakka rate confirm karo.</p>
+  ${tiers.map(t=>`<div class="shop"><b>${t[0]}: ${inr(t[1])}–${inr(t[2])} per box</b><span>${city} ke rate par based andaaz.</span><br><a href="${mapsLink(t[3])}" target="_blank" rel="noopener">Map par dukanein dekho →</a></div>`).join("")}
+  <button type="button" class="btn btn-dark" id="nearMeBtn" style="margin-top:6px">📍 Meri location ke paas ki dukanein</button>
+  <p class="note">Location sirf map kholne ke liye use hoti hai, hum save nahi karte.</p>`;
+ $("nearMeBtn").onclick=()=>{const btn=$("nearMeBtn");
+  if(!navigator.geolocation){window.open(mapsLink("tiles shop "+cityQ),"_blank");return}
+  btn.textContent="Location le rahe hain…";
+  navigator.geolocation.getCurrentPosition(
+   pos=>{btn.textContent="📍 Meri location ke paas ki dukanein";window.open(mapsLink("tiles shop near "+pos.coords.latitude+","+pos.coords.longitude),"_blank")},
+   ()=>{btn.textContent="📍 Meri location ke paas ki dukanein";window.open(mapsLink("tiles shop "+cityQ),"_blank")},
+   {timeout:8000});};
+}
+function calc(){const l=parseFloat($("rl").value)||0,w=parseFloat($("rw").value)||0,
+ tw=parseFloat($("tw").value)||1,th=parseFloat($("th").value)||1,
+ pb=Math.max(parseFloat($("pb").value)||1,1),ws=parseFloat($("ws").value)||0,pr=parseFloat($("pr").value)||0;
+ const area=l*w,ta=(tw/12)*(th/12),tiles=Math.ceil(area/ta*(1+ws/100)),boxes=Math.ceil(tiles/pb);
+ $("bigResult").textContent=boxes+" boxes";
+ $("bigLabel").textContent=tiles+" tiles for "+num(area)+" sq ft (incl. "+ws+"% wastage) · "+$("city").value+" rate par approx "+inr(boxes*pr);}
+["city","size"].forEach(id=>$(id).addEventListener("change",()=>{applyRate();calc()}));
+["rl","rw","tw","th","pb","ws","pr"].forEach(id=>$(id).addEventListener("input",calc));
+applyRate(false);calc();
 </script>
 <section class="prose"><h2 class="title">Tiles ka hisab kaise lagta hai?</h2><p>Tiles ka hisab teen step mein hota hai. Pehle room ka floor area nikalo: <b>length × width</b>. Phir ek tile ka area: tile ki dono side ko feet mein badal kar guna karo — 24×24 inch wali tile matlab 2×2 ft, yani 4 sq ft. Aakhir mein floor area ko tile area se divide karo, aur cutting-breakage ke liye <b>wastage</b> jodo.</p>
 <div class="formula">Tiles = (Room area ÷ Ek tile ka area) × (1 + Wastage%)<br>Boxes = Tiles ÷ Ek box mein tiles (hamesha upar round karo)</div>

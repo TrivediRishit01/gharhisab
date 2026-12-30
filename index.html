@@ -80,6 +80,7 @@ summary{cursor:pointer;font-weight:850}details p{color:var(--muted);line-height:
 footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
 .foot a{color:#344054;text-decoration:none;font-weight:700;margin-right:16px}
+.shop{border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;background:rgba(255,255,255,.72)}.shop b{display:block}.shop span{color:var(--muted);font-size:13px;font-weight:650}.shop a{color:var(--blue);font-weight:850;text-decoration:none;font-size:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#101828;color:#fff;padding:13px 18px;border-radius:999px;font-weight:800;z-index:50;transition:.3s;box-shadow:0 18px 40px rgba(0,0,0,.25);max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
 @media(max-width:860px){.navlinks{display:none}.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero{padding-top:52px}.studio{padding:12px;border-radius:28px}.panel{padding:20px}}
@@ -119,6 +120,7 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
     <div class="panel">
       <h2 id="calcTitle"></h2><p class="hint" id="calcHint"></p>
       <div id="fields"></div>
+      <div id="tileExtra"></div>
       <p class="note">Tip: rates differ by city and brand. Edit the price fields to match your local market for a sharper estimate.</p>
     </div>
     <div class="panel result" aria-live="polite">
@@ -202,21 +204,39 @@ const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const num = (n,d=0) => Number(n).toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d});
 const lakh = n => n>=1e7 ? "₹"+num(n/1e7,2)+" crore" : n>=1e5 ? "₹"+num(n/1e5,2)+" lakh" : inr(n);
 
+
+/* City tile rates: indicative retail ranges (andaaz), per sq ft base by size x city factor.
+   Basis: 2026 Indian market guides — 2x2 vitrified retail ~Rs40-85/sq ft mid-range,
+   1x1 ceramic ~Rs30-55, 2x4 ~Rs55-110; Gujarat (Morbi hub) cheaper, metros costlier. */
+const TILE_CITIES={"Ahmedabad":.95,"Surat":.92,"Delhi":1.10,"Mumbai":1.15,"Bangalore":1.10,"Pune":1.05,"Hyderabad":1.05,"Chennai":1.05,"Kolkata":1.0,"Jaipur":.95,"Lucknow":.92,"Indore":.93,"Other / All India":1.0};
+const TILE_SIZES={
+ "1x1":{label:"1 × 1 ft (floor/wall)",tw:12,th:12,perBox:10,low:30,high:55},
+ "16x16":{label:"16 × 16 inch (wall/bathroom)",tw:16,th:16,perBox:5,low:35,high:60},
+ "2x2":{label:"2 × 2 ft (sabse common floor)",tw:24,th:24,perBox:4,low:40,high:85},
+ "2x4":{label:"2 × 4 ft (bada floor)",tw:24,th:48,perBox:2,low:55,high:110},
+ "32x32":{label:"32 × 32 inch (premium floor)",tw:32,th:32,perBox:3,low:60,high:120}};
+function tileRate(city,sizeKey){const f=TILE_CITIES[city]||1,z=TILE_SIZES[sizeKey]||TILE_SIZES["2x2"];
+ const low=z.low*f,high=z.high*f,mid=(low+high)/2,cover=z.perBox*(z.tw/12)*(z.th/12);
+ return{low,high,mid,cover,boxLow:low*cover,boxHigh:high*cover,boxMid:Math.round(mid*cover/10)*10}}
+function mapsLink(q){return "https://www.google.com/maps/search/"+encodeURIComponent(q)}
+
 const CALCS = {
  tiles:{icon:"▦",name:"Tiles",title:"Tile calculator",hint:"How many tiles and boxes for your floor or wall?",
   fields:[
+   {id:"city",label:"Aapka sheher (city) — rate wahi ka lagega",type:"select",val:"Ahmedabad",options:Object.keys(TILE_CITIES).map(c=>[c,c])},
+   {id:"size",label:"Tile ka size chunein",type:"select",val:"2x2",options:Object.entries(TILE_SIZES).map(([k,z])=>[k,z.label])},
    {id:"l",label:"Room length",unit:"ft",min:4,max:40,val:12,step:.5,type:"range"},
    {id:"w",label:"Room width",unit:"ft",min:4,max:40,val:10,step:.5,type:"range"},
    {id:"tw",label:"Tile width (inch)",val:24,type:"num"},
    {id:"th",label:"Tile height (inch)",val:24,type:"num"},
    {id:"perBox",label:"Tiles per box",val:4,type:"num"},
-   {id:"price",label:"Price per box (₹)",val:1450,type:"num"},
+   {id:"price",label:"Price per box (₹) — city rate se bhara hai, badal sakte hain",val:950,type:"num"},
    {id:"waste",label:"Wastage",unit:"%",min:0,max:20,val:10,step:1,type:"range"}],
   calc:v=>{const area=v.l*v.w,tileArea=(v.tw/12)*(v.th/12),tiles=Math.ceil(area/tileArea*(1+v.waste/100)),boxes=Math.ceil(tiles/v.perBox),cost=boxes*v.price;
    const alongL=v.l/(v.tw/12),alongW=v.w/(v.th/12);
    return{big:boxes+" boxes",label:`${tiles} tiles for ${num(area)} sq ft (incl. ${v.waste}% wastage). Reference: ${num(v.l,1)} ft length = ${num(alongL,1)} tiles of ${num(v.tw/12,1)} ft, ${num(v.w,1)} ft width = ${num(alongW,1)} tiles — layout lagbhag ${num(alongL,1)} × ${num(alongW,1)} tiles.`,cost,
     stats:[[num(area)+" sq ft","Area to cover"],[num(alongL,1)+" × "+num(alongW,1),"Tiles layout (length × width)"],[tiles+" tiles","Tiles needed incl. wastage"],[inr(cost),"Estimated cost"],[inr(cost/Math.max(area,1))+"/sq ft","Cost per sq ft"]],
-    bar:Math.min(100,area/4),barLabel:"Room size",summary:`Tiles: ${boxes} boxes (${tiles} tiles) for a ${v.l}×${v.w} ft room. Estimated cost ${inr(cost)}.`,
+    bar:Math.min(100,area/4),barLabel:"Room size",summary:`Tiles (${v.city||"India"} rate): ${boxes} boxes (${tiles} tiles) for a ${v.l}×${v.w} ft room. Estimated cost ${inr(cost)}.`,
     preview:()=>{const cols=Math.max(3,Math.min(12,Math.round(v.l/(v.tw/12)))),rows=Math.max(2,Math.min(7,Math.round(v.w/(v.th/12))));
       return `<div class="tilegrid" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">${"<i></i>".repeat(cols*rows)}</div>`}}}},
  paint:{icon:"🎨",name:"Paint",title:"Paint calculator",hint:"How many litres to paint your room walls?",
@@ -298,9 +318,43 @@ function render(){
  c.fields.forEach(f=>{$( "in-"+f.id).addEventListener("input",e=>{
    values[f.id]=f.type==="select"?e.target.value:Number(e.target.value)||0;
    const out=$("out-"+f.id);if(out)out.textContent=e.target.value+" "+(f.unit||"");
+   if(current==="tiles"&&(f.id==="city"||f.id==="size"))applyTileRate();
    update();})});
+ if(current==="tiles")applyTileRate(false); else $("tileExtra").innerHTML="";
  update();
 }
+
+function applyTileRate(fill=true){
+ const city=values.city||"Ahmedabad",size=values.size||"2x2",z=TILE_SIZES[size],r=tileRate(city,size);
+ if(fill){values.tw=z.tw;values.th=z.th;values.perBox=z.perBox;values.price=r.boxMid;
+  ["tw","th","perBox","price"].forEach(id=>{const el=$("in-"+id);if(el)el.value=values[id]})}
+ const cityQ=city==="Other / All India"?"near me":("in "+city);
+ const tiers=[
+  ["💰 Budget dukaan (andaaz)",r.boxLow,(r.boxLow+r.boxMid)/2,"wholesale tiles shop "+cityQ],
+  ["🏪 Medium dukaan (andaaz)",(r.boxLow+r.boxMid)/2,(r.boxMid+r.boxHigh)/2,"tiles shop "+cityQ],
+  ["✨ Premium showroom (andaaz)",(r.boxMid+r.boxHigh)/2,r.boxHigh*1.4,"premium tiles showroom "+cityQ]];
+ $("tileExtra").innerHTML=`
+  <div class="shop"><b>${city} mein is size ka aam rate (andaaz): ${inr(r.low)}–${inr(r.high)} per sq ft</b>
+  <span>Ek box (${z.perBox} tiles, ~${num(r.cover,1)} sq ft) lagbhag ${inr(r.boxLow)}–${inr(r.boxHigh)} ka padta hai. Upar price beech wala rate (${inr(r.boxMid)}) bhara hai — dukaan ka pakka rate mile to badal dein.</span></div>
+  <h3 style="margin:18px 0 4px">Paas ki dukanein — saste se mehenge (andaaz)</h3>
+  <p class="note" style="margin-top:0">Dukanein apna pakka rate online nahi dalti, isliye ye sirf andaaz hai. Map par dukaan dekho, call karke ya jaakar pakka rate confirm karo.</p>
+  ${tiers.map(t=>`<div class="shop"><b>${t[0]}: ${inr(t[1])}–${inr(t[2])} per box</b><span>${city} ke rate par based andaaz.</span><br><a href="${mapsLink(t[3])}" target="_blank" rel="noopener">Map par dukanein dekho →</a></div>`).join("")}
+  <button type="button" class="btn btn-dark" id="nearMeBtn" style="margin-top:6px">📍 Meri location ke paas ki dukanein</button>
+  <p class="note">Location sirf map kholne ke liye use hoti hai, hum save nahi karte.</p>`;
+ const btn=$("nearMeBtn");
+ if(btn)btn.onclick=()=>{
+  if(!navigator.geolocation){window.open(mapsLink("tiles shop "+cityQ),"_blank");return}
+  btn.textContent="Location le rahe hain…";
+  navigator.geolocation.getCurrentPosition(
+   pos=>{btn.textContent="📍 Meri location ke paas ki dukanein";
+     window.open(mapsLink("tiles shop near "+pos.coords.latitude+","+pos.coords.longitude),"_blank")},
+   ()=>{btn.textContent="📍 Meri location ke paas ki dukanein";
+     toast("Location nahi mili — sheher ki dukanein khol rahe hain");
+     window.open(mapsLink("tiles shop "+cityQ),"_blank")},
+   {timeout:8000});
+ };
+}
+
 function update(){
  const r=CALCS[current].calc(values);lastSummary="GharHisab estimate\n"+r.summary+"\nCalculated free at GharHisab (pre-launch).";
  $("bigResult").textContent=r.big;$("bigLabel").textContent=r.label;
