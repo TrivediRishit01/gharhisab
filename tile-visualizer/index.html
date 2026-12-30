@@ -70,6 +70,7 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
 @media(max-width:860px){.navlinks{display:none}.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.studio{padding:14px;border-radius:28px}.panel{padding:20px}th,td{padding:11px 12px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3324083262721861" crossorigin="anonymous"></script>
+<script src="/i18n.js"></script>
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -81,18 +82,18 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
 </nav>
 <p class="crumb"><a href="/">Home</a> › Tile Visualizer</p>
 <header class="hero">
-  <span class="pill"><span class="dot"></span> Naya feature · Photo par try karo</span>
-  <h1>Photo par tiles lagakar dekho,<br><span class="grad">kharidne se pehle.</span></h1>
-  <p class="sub">Apne room ki photo lo ya upload karo, tile ka design chuno — floor par wahi tile bichhi hui dikhegi. Saath mein hisaab bhi milega: kitni tiles, kitne box, kitna kharcha. Photo aapke phone par hi rehti hai, kahin upload nahi hoti.</p>
+  <span class="pill" data-i18n="vz_pill"><span class="dot"></span> Naya feature · Photo par try karo</span>
+  <h1 data-i18n="vz_h1">Photo par tiles lagakar dekho,<br><span class="grad">kharidne se pehle.</span></h1>
+  <p class="sub" data-i18n="vz_sub">Apne room ki photo lo ya upload karo, tile ka design chuno — floor par wahi tile bichhi hui dikhegi. Saath mein hisaab bhi milega: kitni tiles, kitne box, kitna kharcha. Photo aapke phone par hi rehti hai, kahin upload nahi hoti.</p>
 </header>
 <div class="studio"><div class="grid">
-<div class="panel"><h2>Sirf 3 step hain 👇</h2><p class="hint">Ek-ek karke karo, baaki hisaab khud ho jayega.</p>
+<div class="panel"><h2 data-i18n="vz_h2">Sirf 3 step hain 👇</h2><p class="hint" data-i18n="vz_hint">Ek-ek karke karo, baaki hisaab khud ho jayega.</p>
 
-<div class="num"><label style="font-size:17px">Step 1 — Apne room ki photo lagao 📸</label>
+<div class="num"><label style="font-size:17px" data-i18n="vz_step1">Step 1 — Apne room ki photo lagao 📸</label>
 <input type="file" id="photo" accept="image/*" capture="environment">
-<p class="note">Photo nahi hai? Koi baat nahi, sample room par hi try karo.</p></div>
+<p class="note" data-i18n="vz_nophoto">Photo nahi hai? Koi baat nahi, sample room par hi try karo.</p></div>
 
-<div class="num"><label style="font-size:17px">Step 2 — Tile ka rang chuno 🎨</label>
+<div class="num"><label style="font-size:17px" data-i18n="vz_step2">Step 2 — Tile ka rang chuno 🎨</label>
 <div id="swatches" style="display:flex;gap:10px;flex-wrap:wrap">
 <button type="button" class="sw" data-style="marble" style="width:52px;height:52px;border-radius:14px;border:3px solid #111827;background:linear-gradient(135deg,#fff,#dfe6ee)" aria-label="White marble"></button>
 <button type="button" class="sw" data-style="wood" style="width:52px;height:52px;border-radius:14px;border:3px solid transparent;background:linear-gradient(135deg,#c08a52,#8a5a30)" aria-label="Wooden"></button>
@@ -103,42 +104,43 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
 </div><p class="note" id="styleName">White marble look</p></div>
 <select id="style" style="display:none"><option value="marble">White marble look</option><option value="wood">Wooden plank</option><option value="grey">Grey stone</option><option value="beige">Beige plain</option><option value="pattern">Blue pattern</option><option value="black">Black granite</option></select>
 
-<div class="num"><label style="font-size:17px">Step 3 — Room kitna bada hai? 🏠</label>
+<div class="num"><label style="font-size:17px" data-i18n="vz_step3">Step 3 — Room kitna bada hai? 🏠</label>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" class="btn btn-glass preset" data-l="10" data-w="8">Chhota room</button>
-<button type="button" class="btn btn-glass preset" data-l="12" data-w="10">Medium room</button>
-<button type="button" class="btn btn-glass preset" data-l="16" data-w="12">Bada room</button>
+<button type="button" class="btn btn-glass preset" data-l="10" data-w="8" data-i18n="vz_small">Chhota room</button>
+<button type="button" class="btn btn-glass preset" data-l="12" data-w="10" data-i18n="vz_medium">Medium room</button>
+<button type="button" class="btn btn-glass preset" data-l="16" data-w="12" data-i18n="vz_big">Bada room</button>
 </div>
-<p class="note">Naap pata hai to neeche exact bhi daal sakte ho.</p></div>
-<div class="num"><label for="l">Room ki lambai (ft)</label><input type="number" id="l" value="12" min="1" step="any"></div>
-<div class="num"><label for="w">Room ki chaudaai (ft)</label><input type="number" id="w" value="10" min="1" step="any"></div>
+<p class="note" data-i18n="vz_exact">Naap pata hai to neeche exact bhi daal sakte ho.</p></div>
+<div class="num"><label for="l" data-i18n="vz_l">Room ki lambai (ft)</label><input type="number" id="l" value="12" min="1" step="any"></div>
+<div class="num"><label for="w" data-i18n="vz_w">Room ki chaudaai (ft)</label><input type="number" id="w" value="10" min="1" step="any"></div>
 
-<details style="margin-top:16px"><summary>Photo se naapna hai? (optional)</summary>
-<p class="hint" style="margin-top:10px">Photo mein darwaza dikh raha hai? Darwaze ki chaudaai aam taur par 3 ft hoti hai. Pehle darwaze ke dono kinaro par tap karo, phir room ke kinaro par — naap khud nikal aayega.</p>
+<details style="margin-top:16px"><summary data-i18n="vz_measure_summary">Photo se naapna hai? (optional)</summary>
+<p class="hint" style="margin-top:10px" data-i18n="vz_measure_hint">Photo mein darwaza dikh raha hai? Darwaze ki chaudaai aam taur par 3 ft hoti hai. Pehle darwaze ke dono kinaro par tap karo, phir room ke kinaro par — naap khud nikal aayega.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" class="btn btn-glass mbtn" data-m="ref">1. Darwaza naapo</button>
-<button type="button" class="btn btn-glass mbtn" data-m="len">2. Lambai naapo</button>
-<button type="button" class="btn btn-glass mbtn" data-m="wid">3. Chaudaai naapo</button>
+<button type="button" class="btn btn-glass mbtn" data-m="ref" data-i18n="vz_m1">1. Darwaza naapo</button>
+<button type="button" class="btn btn-glass mbtn" data-m="len" data-i18n="vz_m2">2. Lambai naapo</button>
+<button type="button" class="btn btn-glass mbtn" data-m="wid" data-i18n="vz_m3">3. Chaudaai naapo</button>
 </div>
-<div class="num"><label for="refFt">Darwaze ki chaudaai (ft)</label><input type="number" id="refFt" value="3" min="0.5" step="any"></div>
-<p class="note" id="measureStatus">Button dabao, phir right wali photo par do jagah tap karo.</p>
+<div class="num"><label for="refFt" data-i18n="vz_ref">Darwaze ki chaudaai (ft)</label><input type="number" id="refFt" value="3" min="0.5" step="any"></div>
+<p class="note" id="measureStatus" data-i18n="vz_measure_status">Button dabao, phir right wali photo par do jagah tap karo.</p>
 </details>
 
-<details style="margin-top:10px"><summary>Tile ki detail badalni hai? (optional)</summary>
-<div class="num"><label for="tsize">Tile ka size — ek side (inch), aam taur par 24</label><input type="number" id="tsize" value="24" min="6" step="any"></div>
-<div class="num"><label for="perBox">Ek box mein kitni tiles</label><input type="number" id="perBox" value="4" min="1" step="any"></div>
-<div class="num"><label for="price">Ek box ka daam (₹)</label><input type="number" id="price" value="1450" min="0" step="any"></div>
+<details style="margin-top:10px"><summary data-i18n="vz_detail_summary">Tile ki detail badalni hai? (optional)</summary>
+<div class="num"><label for="tsize" data-i18n="vz_tsize">Tile ka size — ek side (inch), aam taur par 24</label><input type="number" id="tsize" value="24" min="6" step="any"></div>
+<div class="num"><label for="perBox" data-i18n="vz_perbox">Ek box mein kitni tiles</label><input type="number" id="perBox" value="4" min="1" step="any"></div>
+<div class="num"><label for="price" data-i18n="vz_price">Ek box ka daam (₹)</label><input type="number" id="price" value="1450" min="0" step="any"></div>
 </details>
 </div>
-<div class="panel result"><div class="eyebrow">Preview</div>
+<div class="panel result"><div class="eyebrow" data-i18n="vz_preview">Preview</div>
 <canvas id="cv" width="800" height="560" style="width:100%;border-radius:18px;border:1px solid var(--line);background:#eef2f7;margin-top:10px"></canvas>
 <div class="big" id="bigResult" style="margin-top:14px">—</div><div class="bigsmall" id="bigLabel"></div>
-<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-dark" id="download">Photo download karo</button><a class="btn btn-glass" href="/tiles-calculator/">Tiles calculator →</a></div>
-<p class="note">Preview andaza hai — asal rang aur chamak dukaan par sample dekh kar hi final karo. Hisab mein 10% wastage joda gaya hai.</p></div>
+<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-dark" id="download" data-i18n="vz_download">Photo download karo</button><a class="btn btn-glass" href="/tiles-calculator/" data-i18n="vz_calc_link">Tiles calculator →</a></div>
+<p class="note" data-i18n="vz_note">Preview andaza hai — asal rang aur chamak dukaan par sample dekh kar hi final karo. Hisab mein 10% wastage joda gaya hai.</p></div>
 </div></div>
 <script>
-const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
-const num=(n,d=0)=>Number(n).toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d});
+const inr=n=>GH.inr(n);
+const num=(n,d=0)=>GH.fmt(n,d);
+const T=(k,v)=>GH.t(k,v);
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 let img=null;
 const styles={
@@ -193,8 +195,8 @@ function draw(){
  const perBox=Math.max(1,parseFloat(document.getElementById('perBox').value)||4);
  const price=parseFloat(document.getElementById('price').value)||0;
  const boxes=Math.ceil(tiles/perBox);
- document.getElementById('bigResult').textContent=boxes+' boxes';
- document.getElementById('bigLabel').textContent=tiles+' tiles for '+num(area)+' sq ft (layout lagbhag '+cols+' × '+rows+' tiles, 10% wastage ke saath) · approx '+inr(boxes*price);
+ document.getElementById('bigResult').textContent=num(boxes)+' '+T('boxes');
+ document.getElementById('bigLabel').textContent=T('vz_result',{tiles:num(tiles),area:num(area),cols:num(cols),rows:num(rows),cost:inr(boxes*price)});
 }
 document.getElementById('photo').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
@@ -210,7 +212,7 @@ let measureMode=null,points={ref:[],len:[],wid:[]},pxPerFt=0;
 const statusEl=document.getElementById('measureStatus');
 function paintMeasureBtns(){document.querySelectorAll('.mbtn').forEach(b=>{const on=b.dataset.m===measureMode;b.style.background=on?'#111827':'';b.style.color=on?'#fff':''})}
 document.querySelectorAll('.mbtn').forEach(b=>b.onclick=()=>{measureMode=b.dataset.m;points[measureMode]=[];paintMeasureBtns();
- statusEl.textContent=measureMode==='ref'?'Photo par reference ke dono kinaro par tap karo (jaise darwaze ke left-right kinare).':measureMode==='len'?'Photo par room ki length ke dono kinaro par tap karo.':'Photo par room ki width ke dono kinaro par tap karo.';draw();});
+ statusEl.textContent=T(measureMode==='ref'?'vz_tap_ref':measureMode==='len'?'vz_tap_len':'vz_tap_wid');draw();});
 function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
 cv.addEventListener('click',e=>{
  if(!measureMode)return;
@@ -223,13 +225,13 @@ cv.addEventListener('click',e=>{
    if(measureMode==='ref'){
      const refFt=parseFloat(document.getElementById('refFt').value)||3;
      pxPerFt=d/refFt;
-     statusEl.textContent='Reference set ho gaya ✓ Ab Step 2: Length naapo chuno aur room ki length ke dono kinaro par tap karo.';
+     statusEl.textContent=T('vz_ref_set');
    }else if(!pxPerFt){
-     statusEl.textContent='Pehle Step 1 mein reference naapo, tabhi photo se ft nikalega.';
+     statusEl.textContent=T('vz_ref_first');
    }else{
      const ft=d/pxPerFt;
-     if(measureMode==='len'){document.getElementById('l').value=ft.toFixed(1);statusEl.textContent='Approx length: '+ft.toFixed(1)+' ft ✓ Ab Step 3: Width naapo.';}
-     else{document.getElementById('w').value=ft.toFixed(1);statusEl.textContent='Approx width: '+ft.toFixed(1)+' ft ✓ Naap mil gaya — neeche tiles ka hisaab update ho gaya hai. Ye approx hai, final order se pehle tape se confirm karo.';}
+     if(measureMode==='len'){document.getElementById('l').value=ft.toFixed(1);statusEl.textContent=T('vz_len_done',{ft:num(ft,1)});}
+     else{document.getElementById('w').value=ft.toFixed(1);statusEl.textContent=T('vz_wid_done',{ft:num(ft,1)});}
    }
  }
  draw();
@@ -249,12 +251,12 @@ function drawMeasure(){
  }
 }
 
-const styleNames={marble:'White marble look',wood:'Wooden plank',grey:'Grey stone',beige:'Beige plain',pattern:'Blue pattern',black:'Black granite'};
+const styleNames={marble:'style_marble',wood:'style_wood',grey:'style_grey',beige:'style_beige',pattern:'style_pattern',black:'style_black'};
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{
  document.getElementById('style').value=b.dataset.style;
  document.querySelectorAll('.sw').forEach(x=>x.style.borderColor='transparent');
  b.style.borderColor='#111827';
- document.getElementById('styleName').textContent=styleNames[b.dataset.style];
+ document.getElementById('styleName').textContent=T(styleNames[b.dataset.style]);
  draw();
 });
 document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{
@@ -264,6 +266,7 @@ document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{
  b.style.background='#111827';b.style.color='#fff';
  draw();
 });
+document.addEventListener('gh-lang',()=>{document.getElementById('styleName').textContent=T(styleNames[document.getElementById('style').value]);draw()});
 draw();
 </script>
 <section class="prose"><h2 class="title">Ye visualizer kaise kaam karta hai?</h2>

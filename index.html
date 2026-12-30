@@ -87,6 +87,7 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
 @media(max-width:520px){.row{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}nav .btn{padding:10px 14px;font-size:13px}.logo{font-size:18px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3324083262721861" crossorigin="anonymous"></script>
+<script src="/i18n.js"></script>
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -98,22 +99,22 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
 </nav>
 
 <header class="hero">
-  <span class="pill"><span class="dot"></span> Pre-launch · Made for Indian homes</span>
-  <h1>Ghar banane ka hisab,<br><span class="grad">bina jhanjhat.</span></h1>
-  <p class="sub">Tiles, paint, cement, bricks, steel or your full house cost — move a slider, get a clear estimate in seconds, and share it with your mistri or family on WhatsApp.</p>
-  <div class="herocta"><a class="btn btn-dark" href="#calculator">Start calculating ↓</a><button class="btn btn-glass" id="heroShare">Share on WhatsApp</button></div>
-  <div class="trust"><span>✓ No sign-up</span><span>✓ Works on any phone</span><span>✓ Prices you can edit</span><span>✓ Free for a limited time</span></div>
+  <span class="pill" data-i18n="hero_pill"><span class="dot"></span> Pre-launch · Made for Indian homes</span>
+  <h1 data-i18n="hero_h1">Ghar banane ka hisab,<br><span class="grad">bina jhanjhat.</span></h1>
+  <p class="sub" data-i18n="hero_sub">Tiles, paint, cement, bricks, steel or your full house cost — move a slider, get a clear estimate in seconds, and share it with your mistri or family on WhatsApp.</p>
+  <div class="herocta"><a class="btn btn-dark" href="#calculator" data-i18n="hero_start">Start calculating ↓</a><button class="btn btn-glass" id="heroShare" data-i18n="hero_share">Share on WhatsApp</button></div>
+  <div class="trust"><span data-i18n="trust_nosignup">✓ No sign-up</span><span data-i18n="trust_phone">✓ Works on any phone</span><span data-i18n="trust_edit">✓ Prices you can edit</span><span data-i18n="trust_free">✓ Free for a limited time</span></div>
 </header>
 
 <main class="studio" id="calculator" aria-label="Construction calculators">
-  <div class="field" style="margin-bottom:14px"><label>Main kaun hoon? (Who is calculating?)</label>
+  <div class="field" style="margin-bottom:14px"><label data-i18n="who_label">Main kaun hoon? (Who is calculating?)</label>
     <div id="userType" style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn btn-glass utype" data-ut="Homeowner">🏠 Homeowner</button>
-      <button type="button" class="btn btn-glass utype" data-ut="Contractor">👷 Contractor</button>
-      <button type="button" class="btn btn-glass utype" data-ut="Mistri">🧱 Mistri</button>
-      <button type="button" class="btn btn-glass utype" data-ut="Student/Other">🎓 Student / Other</button>
+      <button type="button" class="btn btn-glass utype" data-ut="Homeowner" data-i18n="ut_homeowner">🏠 Homeowner</button>
+      <button type="button" class="btn btn-glass utype" data-ut="Contractor" data-i18n="ut_contractor">👷 Contractor</button>
+      <button type="button" class="btn btn-glass utype" data-ut="Mistri" data-i18n="ut_mistri">🧱 Mistri</button>
+      <button type="button" class="btn btn-glass utype" data-ut="Student/Other" data-i18n="ut_student">🎓 Student / Other</button>
     </div>
-    <p class="note">Ye batane se hum samajhte hain ki site kiske kaam aa rahi hai — homeowner ke liye sahi budget, aur contractor ke liye client ko saaf estimate dikhana aasan hota hai.</p>
+    <p class="note" data-i18n="who_note">Ye batane se hum samajhte hain ki site kiske kaam aa rahi hai — homeowner ke liye sahi budget, aur contractor ke liye client ko saaf estimate dikhana aasan hota hai.</p>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="grid">
@@ -121,70 +122,70 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:14px;line-height:1.7}
       <h2 id="calcTitle"></h2><p class="hint" id="calcHint"></p>
       <div id="fields"></div>
       <div id="tileExtra"></div>
-      <p class="note">Tip: rates differ by city and brand. Edit the price fields to match your local market for a sharper estimate.</p>
+      <p class="note" data-i18n="tip_rates">Tip: rates differ by city and brand. Edit the price fields to match your local market for a sharper estimate.</p>
     </div>
     <div class="panel result" aria-live="polite">
-      <div class="eyebrow">Your estimate</div>
+      <div class="eyebrow" data-i18n="your_estimate">Your estimate</div>
       <div class="big" id="bigResult">—</div>
       <div class="bigsmall" id="bigLabel"></div>
       <div class="preview" id="preview"></div>
       <div class="stats" id="stats"></div>
       <div class="eyebrow" id="barLabel"></div><div class="bar"><i id="barFill" style="width:40%"></i></div>
       <div class="actions">
-        <button class="btn btn-wa" id="waShare">WhatsApp estimate</button>
-        <button class="btn btn-glass" id="copyBtn">Copy</button>
-        <button class="btn btn-glass" id="saveBtn">Save estimate</button>
+        <button class="btn btn-wa" id="waShare" data-i18n="wa_estimate">WhatsApp estimate</button>
+        <button class="btn btn-glass" id="copyBtn" data-i18n="copy">Copy</button>
+        <button class="btn btn-glass" id="saveBtn" data-i18n="save_estimate">Save estimate</button>
       </div>
-      <p class="note">This is a planning estimate, not a structural design. Always confirm quantities with your contractor/engineer before buying material.</p>
+      <p class="note" data-i18n="disclaimer_calc">This is a planning estimate, not a structural design. Always confirm quantities with your contractor/engineer before buying material.</p>
     </div>
   </div>
 </main>
 
 <section id="guides">
-  <div class="sectionhead"><span class="pill">Simple guides</span><h2 class="title">Know before you buy material</h2><p class="lead">Most money is wasted on wrong quantity, not wrong brand. These quick rules help you cross-check any quote you receive.</p></div>
+  <div class="sectionhead"><span class="pill" data-i18n="guides_pill">Simple guides</span><h2 class="title" data-i18n="guides_title">Know before you buy material</h2><p class="lead" data-i18n="guides_lead">Most money is wasted on wrong quantity, not wrong brand. These quick rules help you cross-check any quote you receive.</p></div>
   <div class="cards">
-    <article class="card"><div class="ico">🧱</div><h3>Always add wastage</h3><p>Tiles break, paint spills and bricks chip. Keep 5–10% extra for tiles and bricks, especially if the same batch may not be available later.</p></article>
-    <article class="card"><div class="ico">🎨</div><h3>Paint coverage varies</h3><p>One litre usually covers about 90–110 sq ft per coat on a smooth wall. Rough or freshly plastered walls drink more paint, so primer matters.</p></article>
-    <article class="card"><div class="ico">🏠</div><h3>Cost per sq ft is a range</h3><p>Finishing choices — flooring, fittings, woodwork — change the final bill more than cement does. Compare quotes item by item, not just the total.</p></article>
+    <article class="card"><div class="ico">🧱</div><h3 data-i18n="card_wastage_t">Always add wastage</h3><p data-i18n="card_wastage_p">Tiles break, paint spills and bricks chip. Keep 5–10% extra for tiles and bricks, especially if the same batch may not be available later.</p></article>
+    <article class="card"><div class="ico">🎨</div><h3 data-i18n="card_paint_t">Paint coverage varies</h3><p data-i18n="card_paint_p">One litre usually covers about 90–110 sq ft per coat on a smooth wall. Rough or freshly plastered walls drink more paint, so primer matters.</p></article>
+    <article class="card"><div class="ico">🏠</div><h3 data-i18n="card_cost_t">Cost per sq ft is a range</h3><p data-i18n="card_cost_p">Finishing choices — flooring, fittings, woodwork — change the final bill more than cement does. Compare quotes item by item, not just the total.</p></article>
   </div>
 </section>
 
 <section id="all-guides">
-  <div class="sectionhead"><span class="pill">Guides &amp; Calculators</span><h2 class="title">Har kaam ka hisab, alag page par</h2><p class="lead">Calculator ke saath poori guide — formula, example aur rate, simple bhasha mein.</p></div>
-  <div class="cards"><a class="card" href="/tile-visualizer/" style="text-decoration:none;color:inherit"><div class="ico">📸</div><h3>Tile Visualizer</h3><p>Photo par tiles lagakar dekho →</p></a><a class="card" href="/tiles-calculator/" style="text-decoration:none;color:inherit"><div class="ico">▦</div><h3>Tiles Calculator</h3><p>Guide + quick estimate →</p></a><a class="card" href="/paint-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🎨</div><h3>Paint Calculator</h3><p>Guide + quick estimate →</p></a><a class="card" href="/cement-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🏗️</div><h3>Cement Calculator</h3><p>Guide + quick estimate →</p></a><a class="card" href="/brick-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🧱</div><h3>Brick Calculator</h3><p>Guide + quick estimate →</p></a><a class="card" href="/steel-calculator/" style="text-decoration:none;color:inherit"><div class="ico">⚙️</div><h3>Steel Calculator</h3><p>Guide + quick estimate →</p></a><a class="card" href="/house-construction-cost/" style="text-decoration:none;color:inherit"><div class="ico">🏠</div><h3>House Construction Cost</h3><p>Guide + quick estimate →</p></a><a class="card" href="/ghar-banane-ka-kharcha/" style="text-decoration:none;color:inherit"><div class="ico">🏡</div><h3>Ghar Banane Ka Kharcha</h3><p>Guide + quick estimate →</p></a><a class="card" href="/construction-cost-delhi/" style="text-decoration:none;color:inherit"><div class="ico">🏙️</div><h3>Cost in Delhi</h3><p>Guide + quick estimate →</p></a><a class="card" href="/construction-cost-mumbai/" style="text-decoration:none;color:inherit"><div class="ico">🏙️</div><h3>Cost in Mumbai</h3><p>Guide + quick estimate →</p></a><a class="card" href="/construction-cost-bangalore/" style="text-decoration:none;color:inherit"><div class="ico">🏙️</div><h3>Cost in Bangalore</h3><p>Guide + quick estimate →</p></a><a class="card" href="/construction-cost-lucknow/" style="text-decoration:none;color:inherit"><div class="ico">🏙️</div><h3>Cost in Lucknow</h3><p>Guide + quick estimate →</p></a><a class="card" href="/construction-cost-jaipur/" style="text-decoration:none;color:inherit"><div class="ico">🏙️</div><h3>Cost in Jaipur</h3><p>Guide + quick estimate →</p></a><a class="card" href="/construction-cost-pune/" style="text-decoration:none;color:inherit"><div class="ico">🏙️</div><h3>Cost in Pune</h3><p>Guide + quick estimate →</p></a><a class="card" href="/slab-casting-cost/" style="text-decoration:none;color:inherit"><div class="ico">🏗️</div><h3>Slab Casting Cost</h3><p>Guide + quick estimate →</p></a><a class="card" href="/plaster-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🧱</div><h3>Plaster Calculator</h3><p>Guide + quick estimate →</p></a><a class="card" href="/flooring-cost/" style="text-decoration:none;color:inherit"><div class="ico">🪵</div><h3>Flooring Cost</h3><p>Guide + quick estimate →</p></a><a class="card" href="/bathroom-renovation-cost/" style="text-decoration:none;color:inherit"><div class="ico">🛁</div><h3>Bathroom Renovation</h3><p>Guide + quick estimate →</p></a><a class="card" href="/kitchen-renovation-cost/" style="text-decoration:none;color:inherit"><div class="ico">🍳</div><h3>Kitchen Renovation</h3><p>Guide + quick estimate →</p></a></div>
+  <div class="sectionhead"><span class="pill" data-i18n="allguides_pill">Guides &amp; Calculators</span><h2 class="title" data-i18n="allguides_title">Har kaam ka hisab, alag page par</h2><p class="lead" data-i18n="allguides_lead">Calculator ke saath poori guide — formula, example aur rate, simple bhasha mein.</p></div>
+  <div class="cards"><a class="card" href="/tile-visualizer/" style="text-decoration:none;color:inherit"><div class="ico">📸</div><h3>Tile Visualizer</h3><p data-i18n="guide_visualizer">Photo par tiles lagakar dekho →</p></a><a class="card" href="/tiles-calculator/" style="text-decoration:none;color:inherit"><div class="ico">▦</div><h3>Tiles Calculator</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/paint-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🎨</div><h3>Paint Calculator</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/cement-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🏗️</div><h3>Cement Calculator</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/brick-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🧱</div><h3>Brick Calculator</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/steel-calculator/" style="text-decoration:none;color:inherit"><div class="ico">⚙️</div><h3>Steel Calculator</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/house-construction-cost/" style="text-decoration:none;color:inherit"><div class="ico">🏠</div><h3>House Construction Cost</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/ghar-banane-ka-kharcha/" style="text-decoration:none;color:inherit"><div class="ico">🏡</div><h3>Ghar Banane Ka Kharcha</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/construction-cost-delhi/" style="text-decoration:none;color:inherit"><div class="ico">🏙️</div><h3>Cost in Delhi</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/construction-cost-mumbai/" style="text-decoration:none;color:inherit"><div class="ico">🏙️</div><h3>Cost in Mumbai</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/construction-cost-bangalore/" style="text-decoration:none;color:inherit"><div class="ico">🏙️</div><h3>Cost in Bangalore</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/construction-cost-lucknow/" style="text-decoration:none;color:inherit"><div class="ico">🏙️</div><h3>Cost in Lucknow</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/construction-cost-jaipur/" style="text-decoration:none;color:inherit"><div class="ico">🏙️</div><h3>Cost in Jaipur</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/construction-cost-pune/" style="text-decoration:none;color:inherit"><div class="ico">🏙️</div><h3>Cost in Pune</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/slab-casting-cost/" style="text-decoration:none;color:inherit"><div class="ico">🏗️</div><h3>Slab Casting Cost</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/plaster-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🧱</div><h3>Plaster Calculator</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/flooring-cost/" style="text-decoration:none;color:inherit"><div class="ico">🪵</div><h3>Flooring Cost</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/bathroom-renovation-cost/" style="text-decoration:none;color:inherit"><div class="ico">🛁</div><h3>Bathroom Renovation</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a><a class="card" href="/kitchen-renovation-cost/" style="text-decoration:none;color:inherit"><div class="ico">🍳</div><h3>Kitchen Renovation</h3><p data-i18n="guide_quick">Guide + quick estimate →</p></a></div>
 </section>
 
 <section id="faq">
-  <div class="sectionhead"><span class="pill">FAQ</span><h2 class="title">Common questions</h2></div>
-  <details><summary>How many tiles do I need for a 12 × 10 ft room?</summary><p>The floor is 120 sq ft. With 2 × 2 ft tiles (4 sq ft each) you need 30 tiles before wastage, so buy about 33 tiles or the equivalent number of boxes. Try it in the tile calculator above with your exact tile size.</p></details>
-  <details><summary>How much cement is needed for concrete?</summary><p>It depends on the mix grade and volume. The cement calculator converts your slab size into bags, sand and aggregate using standard dry-volume and mix-ratio maths.</p></details>
-  <details><summary>Are these estimates accurate enough to order material?</summary><p>They are good for budgeting and checking quotes. For final ordering, confirm on-site measurements, deductions for doors/windows and the exact product coverage with your contractor.</p></details>
-  <details><summary>Is GharHisab free?</summary><p>Yes — the calculators are free for a limited time during our pre-launch period, with no sign-up. Later, some features may become paid or ad-supported, and we will announce any change clearly before it happens.</p></details>
+  <div class="sectionhead"><span class="pill">FAQ</span><h2 class="title" data-i18n="faq_title">Common questions</h2></div>
+  <details><summary data-i18n="faq1_q">How many tiles do I need for a 12 × 10 ft room?</summary><p data-i18n="faq1_a">The floor is 120 sq ft. With 2 × 2 ft tiles (4 sq ft each) you need 30 tiles before wastage, so buy about 33 tiles or the equivalent number of boxes. Try it in the tile calculator above with your exact tile size.</p></details>
+  <details><summary data-i18n="faq2_q">How much cement is needed for concrete?</summary><p data-i18n="faq2_a">It depends on the mix grade and volume. The cement calculator converts your slab size into bags, sand and aggregate using standard dry-volume and mix-ratio maths.</p></details>
+  <details><summary data-i18n="faq3_q">Are these estimates accurate enough to order material?</summary><p data-i18n="faq3_a">They are good for budgeting and checking quotes. For final ordering, confirm on-site measurements, deductions for doors/windows and the exact product coverage with your contractor.</p></details>
+  <details><summary data-i18n="faq4_q">Is GharHisab free?</summary><p data-i18n="faq4_a">Yes — the calculators are free for a limited time during our pre-launch period, with no sign-up. Later, some features may become paid or ad-supported, and we will announce any change clearly before it happens.</p></details>
 </section>
 
 <div class="prelaunch" id="feedback">
-  <span class="pill">Feedback</span>
-  <h2>2 minute ka feedback — site ko behtar banayein.</h2>
-  <p>Sirf tick karna hai, likhna kuch nahi. Isse humein pata chalega kaun use kar raha hai aur kya sudharna hai.</p>
+  <span class="pill" data-i18n="fb_pill">Feedback</span>
+  <h2 data-i18n="fb_title">2 minute ka feedback — site ko behtar banayein.</h2>
+  <p data-i18n="fb_lead">Sirf tick karna hai, likhna kuch nahi. Isse humein pata chalega kaun use kar raha hai aur kya sudharna hai.</p>
   <form id="feedbackForm" style="text-align:left;display:grid;gap:14px;max-width:640px;margin:18px auto 0">
-    <div class="field"><label>1. Aap kaun hain?</label><select id="fb-who" required><option value="">Chunein…</option><option>Homeowner</option><option>Contractor</option><option>Mistri</option><option>Student</option><option>Other</option></select></div>
-    <div class="field"><label>2. Kaunsa calculator use kiya?</label><select id="fb-calc" required><option value="">Chunein…</option><option>Tiles</option><option>Paint</option><option>Cement</option><option>Bricks</option><option>Steel</option><option>House cost</option><option>Abhi koi nahi</option></select></div>
-    <div class="field"><label>3. Estimate kaam ka laga?</label><select id="fb-useful" required><option value="">Chunein…</option><option>Haan, bahut kaam ka</option><option>Thoda kaam ka</option><option>Nahi</option></select></div>
-    <div class="field"><label>4. Rate/quantity market se kitna mila?</label><select id="fb-accuracy" required><option value="">Chunein…</option><option>Bilkul sahi</option><option>Thoda upar-neeche</option><option>Bahut farak tha</option><option>Pata nahi</option></select></div>
-    <div class="field"><label>5. Agar aap contractor/mistri hain, to ye client ke liye kaise faydemand hai?</label><select id="fb-benefit"><option value="">Chunein… (sirf contractor/mistri)</option><option>Client ko saaf estimate dikha sakta hoon</option><option>Material ka hisaab jaldi hota hai</option><option>Quote par bharosa badhta hai</option><option>Abhi fayda nahi dikha</option></select></div>
-    <div class="field"><label>6. Agla calculator kaunsa chahiye?</label><select id="fb-next" required><option value="">Chunein…</option><option>Staircase</option><option>Marble / granite</option><option>False ceiling</option><option>Putty / POP</option><option>Doors &amp; windows</option><option>Water tank</option></select></div>
-    <div class="field"><label>7. Kya aap ye site kisi ko bhejenge?</label><select id="fb-share" required><option value="">Chunein…</option><option>Haan</option><option>Shayad</option><option>Nahi</option></select></div>
-    <button class="btn btn-wa" type="submit">Feedback bhejein ✓</button>
-    <p class="note" id="fb-status">Deep link: gharhisab.space/#feedback — ye link kisi ko bhi bhej sakte hain.</p>
+    <div class="field"><label data-i18n="fb_q1">1. Aap kaun hain?</label><select id="fb-who" required><option value="" data-i18n="fb_choose">Chunein…</option><option value="Homeowner" data-i18n="fb_homeowner">Homeowner</option><option value="Contractor" data-i18n="fb_contractor">Contractor</option><option value="Mistri" data-i18n="fb_mistri">Mistri</option><option value="Student" data-i18n="fb_student">Student</option><option value="Other" data-i18n="fb_other">Other</option></select></div>
+    <div class="field"><label data-i18n="fb_q2">2. Kaunsa calculator use kiya?</label><select id="fb-calc" required><option value="" data-i18n="fb_choose">Chunein…</option><option value="Tiles" data-i18n="fb_tiles">Tiles</option><option value="Paint" data-i18n="fb_paint">Paint</option><option value="Cement" data-i18n="fb_cement">Cement</option><option value="Bricks" data-i18n="fb_bricks">Bricks</option><option value="Steel" data-i18n="fb_steel">Steel</option><option value="House cost" data-i18n="fb_housecost">House cost</option><option value="Abhi koi nahi" data-i18n="fb_none">Abhi koi nahi</option></select></div>
+    <div class="field"><label data-i18n="fb_q3">3. Estimate kaam ka laga?</label><select id="fb-useful" required><option value="" data-i18n="fb_choose">Chunein…</option><option value="Haan, bahut kaam ka" data-i18n="fb_useful_yes">Haan, bahut kaam ka</option><option value="Thoda kaam ka" data-i18n="fb_useful_some">Thoda kaam ka</option><option value="Nahi" data-i18n="fb_no">Nahi</option></select></div>
+    <div class="field"><label data-i18n="fb_q4">4. Rate/quantity market se kitna mila?</label><select id="fb-accuracy" required><option value="" data-i18n="fb_choose">Chunein…</option><option value="Bilkul sahi" data-i18n="fb_acc_exact">Bilkul sahi</option><option value="Thoda upar-neeche" data-i18n="fb_acc_close">Thoda upar-neeche</option><option value="Bahut farak tha" data-i18n="fb_acc_far">Bahut farak tha</option><option value="Pata nahi" data-i18n="fb_acc_dunno">Pata nahi</option></select></div>
+    <div class="field"><label data-i18n="fb_q5">5. Agar aap contractor/mistri hain, to ye client ke liye kaise faydemand hai?</label><select id="fb-benefit"><option value="" data-i18n="fb_choose_contractor">Chunein… (sirf contractor/mistri)</option><option value="Client ko saaf estimate dikha sakta hoon" data-i18n="fb_ben1">Client ko saaf estimate dikha sakta hoon</option><option value="Material ka hisaab jaldi hota hai" data-i18n="fb_ben2">Material ka hisaab jaldi hota hai</option><option value="Quote par bharosa badhta hai" data-i18n="fb_ben3">Quote par bharosa badhta hai</option><option value="Abhi fayda nahi dikha" data-i18n="fb_ben4">Abhi fayda nahi dikha</option></select></div>
+    <div class="field"><label data-i18n="fb_q6">6. Agla calculator kaunsa chahiye?</label><select id="fb-next" required><option value="" data-i18n="fb_choose">Chunein…</option><option value="Staircase" data-i18n="fb_next_stair">Staircase</option><option value="Marble / granite" data-i18n="fb_next_marble">Marble / granite</option><option value="False ceiling" data-i18n="fb_next_ceiling">False ceiling</option><option value="Putty / POP" data-i18n="fb_next_putty">Putty / POP</option><option value="Doors & windows" data-i18n="fb_next_doors">Doors &amp; windows</option><option value="Water tank" data-i18n="fb_next_tank">Water tank</option></select></div>
+    <div class="field"><label data-i18n="fb_q7">7. Kya aap ye site kisi ko bhejenge?</label><select id="fb-share" required><option value="" data-i18n="fb_choose">Chunein…</option><option value="Haan" data-i18n="fb_yes">Haan</option><option value="Shayad" data-i18n="fb_maybe">Shayad</option><option value="Nahi" data-i18n="fb_no">Nahi</option></select></div>
+    <button class="btn btn-wa" type="submit" data-i18n="fb_submit">Feedback bhejein ✓</button>
+    <p class="note" id="fb-status" data-i18n="fb_deeplink">Deep link: gharhisab.space/#feedback — ye link kisi ko bhi bhej sakte hain.</p>
   </form>
 </div>
 </div>
 
 <section id="about" style="padding-top:10px">
   <div class="cards">
-    <article class="card"><h3>About</h3><p>GharHisab is built and owned by <b>Rishit Trivedi</b> from Ahmedabad, Gujarat — a real person, not a benami website. It makes home-construction maths simple for Indian families, in plain language with editable local prices. <a href="/about/" style="color:var(--blue);font-weight:800">Meet the owner →</a></p></article>
-    <article class="card"><h3>Privacy</h3><p>Calculations run in your browser. Saved estimates stay on your device unless you choose to share them. If ads are added later, this page will explain cookies and choices clearly.</p></article>
-    <article class="card"><h3>Contact</h3><p>Questions, corrections or a calculator request? Email us at <a href="mailto:contact@gharhisab.space" style="color:var(--blue);font-weight:800">contact@gharhisab.space</a> or use the WhatsApp feedback button above.</p></article>
+    <article class="card"><h3 data-i18n="about_t">About</h3><p data-i18n="about_p">GharHisab is built and owned by <b>Rishit Trivedi</b> from Ahmedabad, Gujarat — a real person, not a benami website. It makes home-construction maths simple for Indian families, in plain language with editable local prices. <a href="/about/" style="color:var(--blue);font-weight:800">Meet the owner →</a></p></article>
+    <article class="card"><h3 data-i18n="privacy_t">Privacy</h3><p data-i18n="privacy_p">Calculations run in your browser. Saved estimates stay on your device unless you choose to share them. If ads are added later, this page will explain cookies and choices clearly.</p></article>
+    <article class="card"><h3 data-i18n="contact_t">Contact</h3><p data-i18n="contact_p">Questions, corrections or a calculator request? Email us at <a href="mailto:contact@gharhisab.space" style="color:var(--blue);font-weight:800">contact@gharhisab.space</a> or use the WhatsApp feedback button above.</p></article>
   </div>
 </section>
 
@@ -200,9 +201,10 @@ const CONFIG = {
   supabaseAnonKey: "sb_publishable_4_vMA5e33wTaA0xwglOWvQ_sVxs0AO_"        // public anon key only, with insert-only RLS policy
 };
 
-const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
-const num = (n,d=0) => Number(n).toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d});
-const lakh = n => n>=1e7 ? "₹"+num(n/1e7,2)+" crore" : n>=1e5 ? "₹"+num(n/1e5,2)+" lakh" : inr(n);
+const inr = n => GH.inr(n);
+const num = (n,d=0) => GH.fmt(n,d);
+const lakh = n => GH.lakh(n);
+const T = (k,v) => GH.t(k,v);
 
 
 /* City tile rates: indicative retail ranges (andaaz), per sq ft base by size x city factor.
@@ -210,117 +212,120 @@ const lakh = n => n>=1e7 ? "₹"+num(n/1e7,2)+" crore" : n>=1e5 ? "₹"+num(n/1e
    1x1 ceramic ~Rs30-55, 2x4 ~Rs55-110; Gujarat (Morbi hub) cheaper, metros costlier. */
 const TILE_CITIES={"Ahmedabad":.95,"Surat":.92,"Delhi":1.10,"Mumbai":1.15,"Bangalore":1.10,"Pune":1.05,"Hyderabad":1.05,"Chennai":1.05,"Kolkata":1.0,"Jaipur":.95,"Lucknow":.92,"Indore":.93,"Other / All India":1.0};
 const TILE_SIZES={
- "1x1":{label:"1 × 1 ft (floor/wall)",tw:12,th:12,perBox:10,low:30,high:55},
- "16x16":{label:"16 × 16 inch (wall/bathroom)",tw:16,th:16,perBox:5,low:35,high:60},
- "2x2":{label:"2 × 2 ft (sabse common floor)",tw:24,th:24,perBox:4,low:40,high:85},
- "2x4":{label:"2 × 4 ft (bada floor)",tw:24,th:48,perBox:2,low:55,high:110},
- "32x32":{label:"32 × 32 inch (premium floor)",tw:32,th:32,perBox:3,low:60,high:120}};
+ "1x1":{label:"size_1x1",tw:12,th:12,perBox:10,low:30,high:55},
+ "16x16":{label:"size_16",tw:16,th:16,perBox:5,low:35,high:60},
+ "2x2":{label:"size_2x2",tw:24,th:24,perBox:4,low:40,high:85},
+ "2x4":{label:"size_2x4",tw:24,th:48,perBox:2,low:55,high:110},
+ "32x32":{label:"size_32",tw:32,th:32,perBox:3,low:60,high:120}};
 function tileRate(city,sizeKey){const f=TILE_CITIES[city]||1,z=TILE_SIZES[sizeKey]||TILE_SIZES["2x2"];
  const low=z.low*f,high=z.high*f,mid=(low+high)/2,cover=z.perBox*(z.tw/12)*(z.th/12);
  return{low,high,mid,cover,boxLow:low*cover,boxHigh:high*cover,boxMid:Math.round(mid*cover/10)*10}}
 function mapsLink(q){return "https://www.google.com/maps/search/"+encodeURIComponent(q)}
 
 const CALCS = {
- tiles:{icon:"▦",name:"Tiles",title:"Tile calculator",hint:"How many tiles and boxes for your floor or wall?",
+ tiles:{icon:"▦",nameKey:"calc_tiles",titleKey:"title_tiles",hintKey:"hint_tiles",
   fields:[
-   {id:"city",label:"Aapka sheher (city) — rate wahi ka lagega",type:"select",val:"Ahmedabad",options:Object.keys(TILE_CITIES).map(c=>[c,c])},
-   {id:"size",label:"Tile ka size chunein",type:"select",val:"2x2",options:Object.entries(TILE_SIZES).map(([k,z])=>[k,z.label])},
-   {id:"l",label:"Room length",unit:"ft",min:4,max:40,val:12,step:.5,type:"range"},
-   {id:"w",label:"Room width",unit:"ft",min:4,max:40,val:10,step:.5,type:"range"},
-   {id:"tw",label:"Tile width (inch)",val:24,type:"num"},
-   {id:"th",label:"Tile height (inch)",val:24,type:"num"},
-   {id:"perBox",label:"Tiles per box",val:4,type:"num"},
-   {id:"price",label:"Price per box (₹) — city rate se bhara hai, badal sakte hain",val:950,type:"num"},
-   {id:"waste",label:"Wastage",unit:"%",min:0,max:20,val:10,step:1,type:"range"}],
+   {id:"city",labelKey:"f_city",type:"select",val:"Ahmedabad",options:Object.keys(TILE_CITIES).map(c=>[c,"city:"+c])},
+   {id:"size",labelKey:"f_tilesize",type:"select",val:"2x2",options:Object.entries(TILE_SIZES).map(([k,z])=>[k,z.label])},
+   {id:"l",labelKey:"f_room_length",unitKey:"unit_ft",min:4,max:40,val:12,step:.5,type:"range"},
+   {id:"w",labelKey:"f_room_width",unitKey:"unit_ft",min:4,max:40,val:10,step:.5,type:"range"},
+   {id:"tw",labelKey:"f_tile_width_in",val:24,type:"num"},
+   {id:"th",labelKey:"f_tile_height_in",val:24,type:"num"},
+   {id:"perBox",labelKey:"f_per_box",val:4,type:"num"},
+   {id:"price",labelKey:"f_price_box_city",val:950,type:"num"},
+   {id:"waste",labelKey:"f_wastage",unit:"%",min:0,max:20,val:10,step:1,type:"range"}],
   calc:v=>{const area=v.l*v.w,tileArea=(v.tw/12)*(v.th/12),tiles=Math.ceil(area/tileArea*(1+v.waste/100)),boxes=Math.ceil(tiles/v.perBox),cost=boxes*v.price;
    const alongL=v.l/(v.tw/12),alongW=v.w/(v.th/12);
-   return{big:boxes+" boxes",label:`${tiles} tiles for ${num(area)} sq ft (incl. ${v.waste}% wastage). Reference: ${num(v.l,1)} ft length = ${num(alongL,1)} tiles of ${num(v.tw/12,1)} ft, ${num(v.w,1)} ft width = ${num(alongW,1)} tiles — layout lagbhag ${num(alongL,1)} × ${num(alongW,1)} tiles.`,cost,
-    stats:[[num(area)+" sq ft","Area to cover"],[num(alongL,1)+" × "+num(alongW,1),"Tiles layout (length × width)"],[tiles+" tiles","Tiles needed incl. wastage"],[inr(cost),"Estimated cost"],[inr(cost/Math.max(area,1))+"/sq ft","Cost per sq ft"]],
-    bar:Math.min(100,area/4),barLabel:"Room size",summary:`Tiles (${v.city||"India"} rate): ${boxes} boxes (${tiles} tiles) for a ${v.l}×${v.w} ft room. Estimated cost ${inr(cost)}.`,
+   return{big:num(boxes)+" "+T("boxes"),label:T("res_tiles_label",{tiles:num(tiles),area:num(area),waste:num(v.waste),l:num(v.l,1),alongL:num(alongL,1),tw:num(v.tw/12,1),w:num(v.w,1),alongW:num(alongW,1)}),cost,
+    stats:[[num(area)+" "+T("unit_sqft"),T("stat_area_cover")],[num(alongL,1)+" × "+num(alongW,1),T("stat_layout")],[num(tiles)+" "+T("tiles_word"),T("stat_tiles_needed")],[inr(cost),T("stat_cost")],[inr(cost/Math.max(area,1))+"/"+T("unit_sqft"),T("stat_cost_sqft")]],
+    bar:Math.min(100,area/4),barLabel:T("bar_room"),summary:`Tiles (${v.city||"India"} rate): ${boxes} boxes (${tiles} tiles) for a ${v.l}×${v.w} ft room. Estimated cost ${inr(cost)}.`,
     preview:()=>{const cols=Math.max(3,Math.min(12,Math.round(v.l/(v.tw/12)))),rows=Math.max(2,Math.min(7,Math.round(v.w/(v.th/12))));
       return `<div class="tilegrid" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">${"<i></i>".repeat(cols*rows)}</div>`}}}},
- paint:{icon:"🎨",name:"Paint",title:"Paint calculator",hint:"How many litres to paint your room walls?",
+ paint:{icon:"🎨",nameKey:"calc_paint",titleKey:"title_paint",hintKey:"hint_paint",
   fields:[
-   {id:"l",label:"Room length",unit:"ft",min:6,max:40,val:12,step:.5,type:"range"},
-   {id:"w",label:"Room width",unit:"ft",min:6,max:40,val:10,step:.5,type:"range"},
-   {id:"h",label:"Wall height",unit:"ft",min:8,max:14,val:10,step:.5,type:"range"},
-   {id:"deduct",label:"Doors/windows area (sq ft)",val:45,type:"num"},
-   {id:"coats",label:"Coats",val:2,type:"num"},
-   {id:"coverage",label:"Coverage per litre/coat (sq ft)",val:100,type:"num"},
-   {id:"price",label:"Paint price per litre (₹)",val:420,type:"num"}],
+   {id:"l",labelKey:"f_room_length",unitKey:"unit_ft",min:6,max:40,val:12,step:.5,type:"range"},
+   {id:"w",labelKey:"f_room_width",unitKey:"unit_ft",min:6,max:40,val:10,step:.5,type:"range"},
+   {id:"h",labelKey:"f_wall_height",unitKey:"unit_ft",min:8,max:14,val:10,step:.5,type:"range"},
+   {id:"deduct",labelKey:"f_deduct",val:45,type:"num"},
+   {id:"coats",labelKey:"f_coats",val:2,type:"num"},
+   {id:"coverage",labelKey:"f_coverage",val:100,type:"num"},
+   {id:"price",labelKey:"f_paint_price",val:420,type:"num"}],
   calc:v=>{const wall=Math.max(0,2*(v.l+v.w)*v.h-v.deduct),litres=wall*v.coats/Math.max(v.coverage,1),buy=Math.ceil(litres),cost=buy*v.price;
-   return{big:buy+" litres",label:`for ${num(wall)} sq ft of wall, ${v.coats} coats`,cost,
-    stats:[[num(wall)+" sq ft","Paintable wall"],[num(litres,1)+" L","Exact need"],[inr(cost),"Estimated cost"],[inr(cost/Math.max(wall,1))+"/sq ft","Cost per sq ft"]],
-    bar:Math.min(100,litres*4),barLabel:"Paint quantity",summary:`Paint: buy ${buy} litres for ${num(wall)} sq ft wall (${v.coats} coats). Estimated cost ${inr(cost)}.`,
+   return{big:num(buy)+" "+T("litres"),label:T("res_paint_label",{wall:num(wall),coats:num(v.coats)}),cost,
+    stats:[[num(wall)+" "+T("unit_sqft"),T("stat_paintable")],[num(litres,1)+" L",T("stat_exact")],[inr(cost),T("stat_cost")],[inr(cost/Math.max(wall,1))+"/"+T("unit_sqft"),T("stat_cost_sqft")]],
+    bar:Math.min(100,litres*4),barLabel:T("bar_paint"),summary:`Paint: buy ${buy} litres for ${num(wall)} sq ft wall (${v.coats} coats). Estimated cost ${inr(cost)}.`,
     preview:()=>`<div style="width:100%;height:100%;border-radius:14px;background:linear-gradient(135deg,#dbeafe,#bfdbfe 45%,#fff7ed);display:grid;place-items:center;font-size:30px">🎨</div>`}}},
- cement:{icon:"🏗️",name:"Cement",title:"Cement & concrete calculator",hint:"Bags of cement, sand and aggregate for a slab or floor.",
+ cement:{icon:"🏗️",nameKey:"calc_cement",titleKey:"title_cement",hintKey:"hint_cement",
   fields:[
-   {id:"l",label:"Length",unit:"ft",min:4,max:60,val:20,step:.5,type:"range"},
-   {id:"w",label:"Width",unit:"ft",min:4,max:60,val:15,step:.5,type:"range"},
-   {id:"t",label:"Thickness",unit:"inch",min:2,max:12,val:5,step:.5,type:"range"},
-   {id:"grade",label:"Concrete grade",type:"select",val:"4",options:[["3","M20 · 1 : 1.5 : 3"],["4","M15 · 1 : 2 : 4"],["6","M10 · 1 : 3 : 6"],["8","M7.5 · 1 : 4 : 8"]]},
-   {id:"price",label:"Cement price per bag (₹)",val:390,type:"num"}],
+   {id:"l",labelKey:"f_length",unitKey:"unit_ft",min:4,max:60,val:20,step:.5,type:"range"},
+   {id:"w",labelKey:"f_width",unitKey:"unit_ft",min:4,max:60,val:15,step:.5,type:"range"},
+   {id:"t",labelKey:"f_thickness",unitKey:"unit_inch",min:2,max:12,val:5,step:.5,type:"range"},
+   {id:"grade",labelKey:"f_grade",type:"select",val:"4",options:[["3","M20 · 1 : 1.5 : 3"],["4","M15 · 1 : 2 : 4"],["6","M10 · 1 : 3 : 6"],["8","M7.5 · 1 : 4 : 8"]]},
+   {id:"price",labelKey:"f_cement_price",val:390,type:"num"}],
   calc:v=>{const vol=v.l*v.w*(v.t/12),dry=vol*1.54,parts=1+ (v.grade==="3"?1.5:v.grade==="4"?2:v.grade==="6"?3:4) + Number(v.grade);
    const sandPart=v.grade==="3"?1.5:v.grade==="4"?2:v.grade==="6"?3:4;
    const cementVol=dry/parts,bags=Math.ceil(cementVol/1.225),sand=dry*sandPart/parts,agg=dry*Number(v.grade)/parts,cost=bags*v.price;
-   return{big:bags+" bags",label:`of cement for ${num(vol)} cu ft of concrete`,cost,
-    stats:[[num(sand)+" cu ft","Sand"],[num(agg)+" cu ft","Aggregate"],[inr(cost),"Cement cost"],[num(vol)+" cu ft","Concrete volume"]],
-    bar:Math.min(100,bags*2),barLabel:"Cement quantity",summary:`Concrete ${v.l}×${v.w} ft, ${v.t} inch thick: ${bags} cement bags, ${num(sand)} cu ft sand, ${num(agg)} cu ft aggregate. Cement cost ${inr(cost)}.`,
-    preview:()=>`<div style="font-size:34px">🏗️</div><div>${num(vol)} cu ft concrete</div>`}}},
- brick:{icon:"🧱",name:"Bricks",title:"Brick wall calculator",hint:"How many bricks for your wall?",
+   return{big:num(bags)+" "+T("bags"),label:T("res_cement_label",{vol:num(vol)}),cost,
+    stats:[[num(sand)+" cu ft",T("stat_sand")],[num(agg)+" cu ft",T("stat_agg")],[inr(cost),T("stat_cement_cost")],[num(vol)+" cu ft",T("stat_concrete_vol")]],
+    bar:Math.min(100,bags*2),barLabel:T("bar_cement"),summary:`Concrete ${v.l}×${v.w} ft, ${v.t} inch thick: ${bags} cement bags, ${num(sand)} cu ft sand, ${num(agg)} cu ft aggregate. Cement cost ${inr(cost)}.`,
+    preview:()=>`<div style="font-size:34px">🏗️</div><div>${T("prev_concrete",{vol:num(vol)})}</div>`}}},
+ brick:{icon:"🧱",nameKey:"calc_bricks",titleKey:"title_brick",hintKey:"hint_brick",
   fields:[
-   {id:"l",label:"Wall length",unit:"ft",min:4,max:80,val:20,step:.5,type:"range"},
-   {id:"h",label:"Wall height",unit:"ft",min:4,max:16,val:10,step:.5,type:"range"},
-   {id:"t",label:"Wall thickness",type:"select",val:"9",options:[["4.5","4.5 inch (half brick)"],["9","9 inch (full brick)"]]},
-   {id:"price",label:"Price per brick (₹)",val:9,type:"num"},
-   {id:"waste",label:"Wastage",unit:"%",min:0,max:15,val:5,step:1,type:"range"}],
+   {id:"l",labelKey:"f_wall_length",unitKey:"unit_ft",min:4,max:80,val:20,step:.5,type:"range"},
+   {id:"h",labelKey:"f_wall_height",unitKey:"unit_ft",min:4,max:16,val:10,step:.5,type:"range"},
+   {id:"t",labelKey:"f_wall_thickness",type:"select",val:"9",options:[["4.5","opt_half_brick"],["9","opt_full_brick"]]},
+   {id:"price",labelKey:"f_brick_price",val:9,type:"num"},
+   {id:"waste",labelKey:"f_wastage",unit:"%",min:0,max:15,val:5,step:1,type:"range"}],
   calc:v=>{const vol=v.l*v.h*(Number(v.t)/12),brickVol=0.074,bricks=Math.ceil(vol/brickVol*(1+v.waste/100)),cost=bricks*v.price;
-   return{big:num(bricks)+" bricks",label:`for a ${v.l} × ${v.h} ft wall (${v.t} inch)`,cost,
-    stats:[[num(v.l*v.h)+" sq ft","Wall area"],[num(vol)+" cu ft","Wall volume"],[inr(cost),"Estimated cost"],[num(bricks/Math.max(v.l*v.h,1),1)+"/sq ft","Bricks per sq ft"]],
-    bar:Math.min(100,bricks/60),barLabel:"Brick quantity",summary:`Bricks: ${num(bricks)} bricks for a ${v.l}×${v.h} ft, ${v.t} inch wall. Estimated cost ${inr(cost)}.`,
-    preview:()=>`<div style="font-size:34px">🧱</div><div>${num(v.l*v.h)} sq ft wall</div>`}}},
- steel:{icon:"⚙️",name:"Steel",title:"Steel calculator",hint:"Quick steel estimate for a slab/built-up area.",
+   return{big:num(bricks)+" "+T("bricks_word"),label:T("res_brick_label",{l:num(v.l),h:num(v.h),t:GH.digits(v.t)}),cost,
+    stats:[[num(v.l*v.h)+" "+T("unit_sqft"),T("stat_wall_area")],[num(vol)+" cu ft",T("stat_wall_vol")],[inr(cost),T("stat_cost")],[num(bricks/Math.max(v.l*v.h,1),1)+"/"+T("unit_sqft"),T("stat_bricks_sqft")]],
+    bar:Math.min(100,bricks/60),barLabel:T("bar_brick"),summary:`Bricks: ${num(bricks)} bricks for a ${v.l}×${v.h} ft, ${v.t} inch wall. Estimated cost ${inr(cost)}.`,
+    preview:()=>`<div style="font-size:34px">🧱</div><div>${T("prev_wall",{area:num(v.l*v.h)})}</div>`}}},
+ steel:{icon:"⚙️",nameKey:"calc_steel",titleKey:"title_steel",hintKey:"hint_steel",
   fields:[
-   {id:"area",label:"Built-up area",unit:"sq ft",min:300,max:5000,val:1200,step:50,type:"range"},
-   {id:"rate",label:"Steel per sq ft",unit:"kg",min:2.5,max:6,val:4,step:.1,type:"range"},
-   {id:"price",label:"Steel price per kg (₹)",val:72,type:"num"}],
+   {id:"area",labelKey:"f_builtup",unitKey:"unit_sqft",min:300,max:5000,val:1200,step:50,type:"range"},
+   {id:"rate",labelKey:"f_steel_rate",unitKey:"unit_kg",min:2.5,max:6,val:4,step:.1,type:"range"},
+   {id:"price",labelKey:"f_steel_price",val:72,type:"num"}],
   calc:v=>{const kg=v.area*v.rate,cost=kg*v.price;
-   return{big:num(kg/1000,2)+" tonnes",label:`${num(kg)} kg steel for ${num(v.area)} sq ft`,cost,
-    stats:[[num(kg)+" kg","Total steel"],[num(v.rate,1)+" kg/sq ft","Assumption"],[inr(cost),"Estimated cost"],[inr(cost/Math.max(v.area,1))+"/sq ft","Cost per sq ft"]],
-    bar:Math.min(100,kg/80),barLabel:"Steel quantity",summary:`Steel: ${num(kg)} kg (${num(kg/1000,2)} tonnes) for ${num(v.area)} sq ft at ${num(v.rate,1)} kg/sq ft. Estimated cost ${inr(cost)}.`,
-    preview:()=>`<div style="font-size:34px">⚙️</div><div>${num(kg)} kg steel</div>`}}},
- house:{icon:"🏠",name:"House cost",title:"House construction cost",hint:"A realistic budget range for building your home.",
+   return{big:num(kg/1000,2)+" "+T("tonnes"),label:T("res_steel_label",{kg:num(kg),area:num(v.area)}),cost,
+    stats:[[num(kg)+" "+T("unit_kg"),T("stat_total_steel")],[num(v.rate,1)+" "+T("unit_kg")+"/"+T("unit_sqft"),T("stat_assumption")],[inr(cost),T("stat_cost")],[inr(cost/Math.max(v.area,1))+"/"+T("unit_sqft"),T("stat_cost_sqft")]],
+    bar:Math.min(100,kg/80),barLabel:T("bar_steel"),summary:`Steel: ${num(kg)} kg (${num(kg/1000,2)} tonnes) for ${num(v.area)} sq ft at ${num(v.rate,1)} kg/sq ft. Estimated cost ${inr(cost)}.`,
+    preview:()=>`<div style="font-size:34px">⚙️</div><div>${T("prev_steel",{kg:num(kg)})}</div>`}}},
+ house:{icon:"🏠",nameKey:"calc_house",titleKey:"title_house",hintKey:"hint_house",
   fields:[
-   {id:"area",label:"Area of one floor",unit:"sq ft",min:300,max:4000,val:1000,step:50,type:"range"},
-   {id:"tier",label:"Finish level",type:"select",val:"1950",options:[["1650","Basic · ₹1,650/sq ft"],["1950","Standard · ₹1,950/sq ft"],["2450","Premium · ₹2,450/sq ft"]]},
-   {id:"floors",label:"Floors",val:2,type:"num"}],
+   {id:"area",labelKey:"f_floor_area",unitKey:"unit_sqft",min:300,max:4000,val:1000,step:50,type:"range"},
+   {id:"tier",labelKey:"f_finish",type:"select",val:"1950",options:[["1650","opt_basic"],["1950","opt_standard"],["2450","opt_premium"]]},
+   {id:"floors",labelKey:"f_floors",val:2,type:"num"}],
   calc:v=>{const rate=Number(v.tier),floors=Math.max(1,Math.round(v.floors||1)),built=v.area*floors,total=built*rate,low=total*.92,high=total*1.1;
-   return{big:lakh(total),label:`approx. ${lakh(low)} – ${lakh(high)} for ${num(built)} sq ft (${floors} floor${floors>1?"s":""} × ${num(v.area)} sq ft)`,cost:total,
-    stats:[[num(built)+" sq ft","Total built-up area"],[inr(rate)+"/sq ft","Rate used"],[lakh(total*.38),"Structure (~38%)"],[lakh(total*.42),"Finishing (~42%)"],[lakh(total*.20),"Services & other (~20%)"]],
-    bar:Math.min(100,built/45),barLabel:"House size",summary:`House cost: about ${lakh(total)} (range ${lakh(low)}–${lakh(high)}) for ${num(built)} sq ft total (${floors} floor${floors>1?"s":""} of ${num(v.area)} sq ft each) at ${inr(rate)}/sq ft.`,
-    preview:()=>`<div style="width:100%"><div style="font-size:32px">🏠</div><div>${"▰".repeat(Math.max(1,Math.min(4,floors)))} ${floors} floor(s) · ${num(built)} sq ft total</div></div>`}}}
+   return{big:lakh(total),label:T("res_house_label",{low:lakh(low),high:lakh(high),built:num(built),floors:num(floors),area:num(v.area)}),cost:total,
+    stats:[[num(built)+" "+T("unit_sqft"),T("stat_builtup")],[inr(rate)+"/"+T("unit_sqft"),T("stat_rate_used")],[lakh(total*.38),T("stat_structure")],[lakh(total*.42),T("stat_finishing")],[lakh(total*.20),T("stat_services")]],
+    bar:Math.min(100,built/45),barLabel:T("bar_house"),summary:`House cost: about ${lakh(total)} (range ${lakh(low)}–${lakh(high)}) for ${num(built)} sq ft total (${floors} floor${floors>1?"s":""} of ${num(v.area)} sq ft each) at ${inr(rate)}/sq ft.`,
+    preview:()=>`<div style="width:100%"><div style="font-size:32px">🏠</div><div>${"▰".repeat(Math.max(1,Math.min(4,floors)))} ${T("prev_house",{floors:num(floors),built:num(built)})}</div></div>`}}}
 };
 
 let current="tiles", values={}, lastSummary="";
 const $=id=>document.getElementById(id);
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
-function renderTabs(){$("tabs").innerHTML=Object.entries(CALCS).map(([k,c])=>`<button class="tab ${k===current?"active":""}" data-k="${k}" role="tab">${c.icon} ${c.name}</button>`).join("");
+function renderTabs(){$("tabs").innerHTML=Object.entries(CALCS).map(([k,c])=>`<button class="tab ${k===current?"active":""}" data-k="${k}" role="tab">${c.icon} ${T(c.nameKey)}</button>`).join("");
  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{current=b.dataset.k;render()})}
-function render(){
- renderTabs();const c=CALCS[current];values={};
- $("calcTitle").textContent=c.title;$("calcHint").textContent=c.hint;
+function optLabel(o){return o.indexOf("city:")===0?GH.city(o.slice(5)):(/^(size_|opt_)/.test(o)?T(o):o)}
+function render(keep){
+ renderTabs();const c=CALCS[current];const old=keep?values:{};values={};
+ $("calcTitle").textContent=T(c.titleKey);$("calcHint").textContent=T(c.hintKey);
  $("fields").innerHTML=c.fields.map(f=>{
-   values[f.id]=f.type==="select"?f.val:Number(f.val);
-   if(f.type==="range")return `<div class="field"><label>${f.label}<output id="out-${f.id}">${f.val} ${f.unit||""}</output></label><input type="range" id="in-${f.id}" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.val}" aria-label="${f.label}"></div>`;
-   if(f.type==="select")return `<div class="field num"><label>${f.label}</label><select id="in-${f.id}">${f.options.map(o=>`<option value="${o[0]}" ${o[0]===f.val?"selected":""}>${o[1]}</option>`).join("")}</select></div>`;
-   return `<div class="field num"><label>${f.label}</label><input type="number" inputmode="decimal" id="in-${f.id}" value="${f.val}" min="0"></div>`;
+   const cur=old[f.id]!==undefined?old[f.id]:(f.type==="select"?f.val:Number(f.val));
+   values[f.id]=cur;
+   const label=T(f.labelKey),unit=f.unitKey?T(f.unitKey):(f.unit||"");
+   if(f.type==="range")return `<div class="field"><label>${label}<output id="out-${f.id}">${num(cur,cur%1?1:0)} ${unit}</output></label><input type="range" id="in-${f.id}" min="${f.min}" max="${f.max}" step="${f.step}" value="${cur}" aria-label="${label}"></div>`;
+   if(f.type==="select")return `<div class="field num"><label>${label}</label><select id="in-${f.id}">${f.options.map(o=>`<option value="${o[0]}" ${String(o[0])===String(cur)?"selected":""}>${optLabel(o[1])}</option>`).join("")}</select></div>`;
+   return `<div class="field num"><label>${label}</label><input type="number" inputmode="decimal" id="in-${f.id}" value="${cur}" min="0"></div>`;
  }).join("");
  c.fields.forEach(f=>{$( "in-"+f.id).addEventListener("input",e=>{
    values[f.id]=f.type==="select"?e.target.value:Number(e.target.value)||0;
-   const out=$("out-"+f.id);if(out)out.textContent=e.target.value+" "+(f.unit||"");
+   const out=$("out-"+f.id);if(out)out.textContent=num(Number(e.target.value)||0,(Number(e.target.value)%1)?1:0)+" "+(f.unitKey?T(f.unitKey):(f.unit||""));
    if(current==="tiles"&&(f.id==="city"||f.id==="size"))applyTileRate();
    update();})});
- if(current==="tiles")applyTileRate(false); else $("tileExtra").innerHTML="";
+ if(current==="tiles")applyTileRate(!keep); else $("tileExtra").innerHTML="";
  update();
 }
 
@@ -330,26 +335,26 @@ function applyTileRate(fill=true){
   ["tw","th","perBox","price"].forEach(id=>{const el=$("in-"+id);if(el)el.value=values[id]})}
  const cityQ=city==="Other / All India"?"near me":("in "+city);
  const tiers=[
-  ["💰 Budget dukaan (andaaz)",r.boxLow,(r.boxLow+r.boxMid)/2,"wholesale tiles shop "+cityQ],
-  ["🏪 Medium dukaan (andaaz)",(r.boxLow+r.boxMid)/2,(r.boxMid+r.boxHigh)/2,"tiles shop "+cityQ],
-  ["✨ Premium showroom (andaaz)",(r.boxMid+r.boxHigh)/2,r.boxHigh*1.4,"premium tiles showroom "+cityQ]];
+  [T("tier_budget"),r.boxLow,(r.boxLow+r.boxMid)/2,"wholesale tiles shop "+cityQ],
+  [T("tier_medium"),(r.boxLow+r.boxMid)/2,(r.boxMid+r.boxHigh)/2,"tiles shop "+cityQ],
+  [T("tier_premium"),(r.boxMid+r.boxHigh)/2,r.boxHigh*1.4,"premium tiles showroom "+cityQ]];
  $("tileExtra").innerHTML=`
-  <div class="shop"><b>${city} mein is size ka aam rate (andaaz): ${inr(r.low)}–${inr(r.high)} per sq ft</b>
-  <span>Ek box (${z.perBox} tiles, ~${num(r.cover,1)} sq ft) lagbhag ${inr(r.boxLow)}–${inr(r.boxHigh)} ka padta hai. Upar price beech wala rate (${inr(r.boxMid)}) bhara hai — dukaan ka pakka rate mile to badal dein.</span></div>
-  <h3 style="margin:18px 0 4px">Paas ki dukanein — saste se mehenge (andaaz)</h3>
-  <p class="note" style="margin-top:0">Dukanein apna pakka rate online nahi dalti, isliye ye sirf andaaz hai. Map par dukaan dekho, call karke ya jaakar pakka rate confirm karo.</p>
-  ${tiers.map(t=>`<div class="shop"><b>${t[0]}: ${inr(t[1])}–${inr(t[2])} per box</b><span>${city} ke rate par based andaaz.</span><br><a href="${mapsLink(t[3])}" target="_blank" rel="noopener">Map par dukanein dekho →</a></div>`).join("")}
-  <button type="button" class="btn btn-dark" id="nearMeBtn" style="margin-top:6px">📍 Meri location ke paas ki dukanein</button>
-  <p class="note">Location sirf map kholne ke liye use hoti hai, hum save nahi karte.</p>`;
+  <div class="shop"><b>${T("city_rate_title",{city:GH.city(city),low:inr(r.low),high:inr(r.high)})}</b>
+  <span>${T("city_rate_note",{perBox:num(z.perBox),cover:num(r.cover,1),boxLow:inr(r.boxLow),boxHigh:inr(r.boxHigh),boxMid:inr(r.boxMid)})}</span></div>
+  <h3 style="margin:18px 0 4px">${T("shops_title")}</h3>
+  <p class="note" style="margin-top:0">${T("shops_note")}</p>
+  ${tiers.map(t=>`<div class="shop"><b>${t[0]}: ${inr(t[1])}–${inr(t[2])} ${T("per_box")}</b><span>${T("based_on_city",{city:GH.city(city)})}</span><br><a href="${mapsLink(t[3])}" target="_blank" rel="noopener">${T("map_shops")}</a></div>`).join("")}
+  <button type="button" class="btn btn-dark" id="nearMeBtn" style="margin-top:6px">${T("near_me")}</button>
+  <p class="note">${T("loc_note")}</p>`;
  const btn=$("nearMeBtn");
  if(btn)btn.onclick=()=>{
   if(!navigator.geolocation){window.open(mapsLink("tiles shop "+cityQ),"_blank");return}
-  btn.textContent="Location le rahe hain…";
+  btn.textContent=T("loc_getting");
   navigator.geolocation.getCurrentPosition(
-   pos=>{btn.textContent="📍 Meri location ke paas ki dukanein";
+   pos=>{btn.textContent=T("near_me");
      window.open(mapsLink("tiles shop near "+pos.coords.latitude+","+pos.coords.longitude),"_blank")},
-   ()=>{btn.textContent="📍 Meri location ke paas ki dukanein";
-     toast("Location nahi mili — sheher ki dukanein khol rahe hain");
+   ()=>{btn.textContent=T("near_me");
+     toast(T("loc_fail"));
      window.open(mapsLink("tiles shop "+cityQ),"_blank")},
    {timeout:8000});
  };
@@ -365,7 +370,7 @@ function update(){
 function waLink(text){return CONFIG.whatsappNumber?`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`:`https://wa.me/?text=${encodeURIComponent(text)}`}
 $("waShare").onclick=()=>window.open(waLink(lastSummary),"_blank");
 $("heroShare").onclick=()=>window.open(waLink("Try GharHisab — free construction calculators for Indian homes: tiles, paint, cement, bricks, steel and house cost."),"_blank");
-$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(lastSummary);toast("Estimate copied ✓")}catch{toast("Copy not available on this browser")}};
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(lastSummary);toast(T("copied"))}catch{toast(T("copy_fail"))}};
 $("saveBtn").onclick=async()=>{
  const saved=JSON.parse(localStorage.getItem("gharhisab-estimates")||"[]");
  saved.push({calculator:current,userType:userType||"unknown",summary:lastSummary,at:new Date().toISOString()});
@@ -373,12 +378,12 @@ $("saveBtn").onclick=async()=>{
  if(CONFIG.supabaseUrl&&CONFIG.supabaseAnonKey){
    try{await fetch(CONFIG.supabaseUrl+"/rest/v1/estimates",{method:"POST",headers:{apikey:CONFIG.supabaseAnonKey,Authorization:"Bearer "+CONFIG.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({calculator:current,summary:(userType?("["+userType+"] "):"")+lastSummary})})}catch(e){}
  }
- toast("Estimate saved on this device ✓");
+ toast(T("saved"));
 };
 
 let userType=localStorage.getItem("gharhisab-user-type")||"";
 function paintUserType(){document.querySelectorAll(".utype").forEach(b=>{const on=b.dataset.ut===userType;b.style.background=on?"#111827":"";b.style.color=on?"#fff":""})}
-document.querySelectorAll(".utype").forEach(b=>b.onclick=()=>{userType=b.dataset.ut;localStorage.setItem("gharhisab-user-type",userType);paintUserType();const w=$("fb-who");if(w&&[...w.options].some(o=>o.value===userType))w.value=userType;toast("Dhanyavaad ✓")});
+document.querySelectorAll(".utype").forEach(b=>b.onclick=()=>{userType=b.dataset.ut;localStorage.setItem("gharhisab-user-type",userType);paintUserType();const w=$("fb-who");if(w&&[...w.options].some(o=>o.value===userType))w.value=userType;toast(T("fb_thanks"))});
 paintUserType();
 $("feedbackForm").addEventListener("submit",async e=>{
  e.preventDefault();
@@ -387,10 +392,11 @@ $("feedbackForm").addEventListener("submit",async e=>{
  if(CONFIG.supabaseUrl&&CONFIG.supabaseAnonKey){
    try{const r=await fetch(CONFIG.supabaseUrl+"/rest/v1/feedback",{method:"POST",headers:{apikey:CONFIG.supabaseAnonKey,Authorization:"Bearer "+CONFIG.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({message:msg})});sent=r.ok}catch(err){}
  }
- $("fb-status").textContent=sent?"Feedback mil gaya, dhanyavaad ✓":"Feedback taiyaar hai — WhatsApp par bhejne ke liye button dabayein.";
- if(!sent)window.open(waLink(msg),"_blank"); else toast("Feedback mil gaya ✓");
+ $("fb-status").textContent=sent?T("fb_received"):T("fb_whatsapp");
+ if(!sent)window.open(waLink(msg),"_blank"); else toast(T("fb_received"));
  e.target.reset();
 });
+document.addEventListener("gh-lang",()=>render(true));
 render();
 </script>
 </body>
